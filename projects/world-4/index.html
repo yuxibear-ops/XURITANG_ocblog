@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="地球始终辉煌，人类永垂不朽"><title>科学主义</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.CnmPpOUV.css"></head><body class="world-4"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">关于</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><div class="two-col"><aside class="sidebar"><!-- 顶部是世界名，点它回到专栏首页 --><a class="sidebar-world" href="/XURITANG_ocblog/projects/world-4/">科学主义</a><!-- 栏目列表 --><nav><a href="/XURITANG_ocblog/projects/world-4/scientism-overview/">世界观总览</a><a href="/XURITANG_ocblog/projects/world-4/ren-wu-zhi/">人物志</a><a href="/XURITANG_ocblog/projects/world-4/leng-dong-huan-jue/">冷冻幻觉</a><a href="/XURITANG_ocblog/projects/world-4/zhou-xin-ma-xi-tuan/">轴心马戏团</a><a href="/XURITANG_ocblog/projects/world-4/cai-chuang-pu-ke-pai/">彩窗扑克牌</a></nav></aside><div class="content"><h1>科学主义</h1><p>地球始终辉煌，人类永垂不朽</p><!-- 简介板块（就是 .md 文件的正文） --><h2 id="-这个故事关于科学与未来">☬ 这个故事关于科学与未来</h2>
+<p>人类科技的边界是浩瀚星辰，您能看见这场关于未来征途一角，是我们无上的荣光。</p>
+<!-- 封面图(左) + 图1(右上) + 图2(右下) --><div class="cover-row"><img class="cover" src="/XURITANG_ocblog/images/科学主义.jpg" alt="科学主义"></div><!-- 故事包含 + 印象诗 两列并排 --><div class="side-by-side"><div class="stories"><h2>✦ 故事包含</h2><div class="section-list"><a class="section-entry" href="/XURITANG_ocblog/projects/world-4/scientism-overview/"><span class="diamond">❖</span>世界观总览：展示时间线和世界观</a><a class="section-entry" href="/XURITANG_ocblog/projects/world-4/ren-wu-zhi/"><span class="diamond">❖</span>人物志：登场OC简介</a><a class="section-entry" href="/XURITANG_ocblog/projects/world-4/leng-dong-huan-jue/"><span class="diamond">❖</span>冷冻幻觉：希望者号的故事</a><a class="section-entry" href="/XURITANG_ocblog/projects/world-4/zhou-xin-ma-xi-tuan/"><span class="diamond">❖</span>轴心马戏团：人类最伟大的马戏团</a><a class="section-entry" href="/XURITANG_ocblog/projects/world-4/cai-chuang-pu-ke-pai/"><span class="diamond">❖</span>彩窗扑克牌：新衣服</a></div></div></div><!-- 往生谣 + 点灯（九斋专属） --><!-- 沈肆年印象曲（九斋专属） --><!-- 阵营曲（鎏莺靡音专属） --></div></div></main><!-- 页脚 --><footer><p>© 2026 旭日堂</p></footer><!-- 图片灯箱：左键点图看大图 --><div id="oc-lightbox" hidden><img id="oc-lightbox-img" src="" alt=""><button id="oc-lightbox-close" type="button" aria-label="关闭">✕</button></div><style>
+      #oc-lightbox { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+      #oc-lightbox[hidden] { display: none; }
+      #oc-lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 4px; }
+      #oc-lightbox-close { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.18); color: #fff; font-size: 20px; cursor: pointer; }
+    </style><script>
+      (function () {
+        var lb = document.getElementById('oc-lightbox');
+        var img = document.getElementById('oc-lightbox-img');
+        if (!lb) return;
+        function close() { lb.hidden = true; img.removeAttribute('src'); }
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'IMG' && !t.closest('a') && !t.closest('#oc-edit-overlay') && t.id !== 'oc-lightbox-img') {
+            var src = t.getAttribute('src');
+            if (src) { img.src = src; lb.hidden = false; }
+          }
+        });
+        document.getElementById('oc-lightbox-close').addEventListener('click', close);
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      })();
+    </script></body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="参本"><title>参本 · 遣唐</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.CnmPpOUV.css"></head><body class="world-2"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">关于</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><div class="two-col"><aside class="sidebar"><!-- 顶部是世界名，点它回到专栏首页 --><a class="sidebar-world" href="/XURITANG_ocblog/projects/world-2/">遣唐</a><!-- 栏目列表 --><nav><a href="/XURITANG_ocblog/projects/world-2/di-wang/">帝王纪史一览</a><a href="/XURITANG_ocblog/projects/world-2/di-dian/">建筑群</a><a href="/XURITANG_ocblog/projects/world-2/tong-jian/">铜鉴实纪</a><a href="/XURITANG_ocblog/projects/world-2/feng-jian-yu-nie/">封建余孽</a><a href="/XURITANG_ocblog/projects/world-2/ai-wang-fu/">艾王府</a><a href="/XURITANG_ocblog/projects/world-2/ren-wu-cha-hua/">人物插画</a><a href="/XURITANG_ocblog/projects/world-2/ren-wu-xiao-ba-ji/">人物小吧唧</a></nav></aside><div class="content"><h1>参本</h1><div class="chapter-content"><p>秋月半，三夜凉。</p>
+<p>朝堂不是博弈的自由殿，而是媚艳的青楼台。看谁最会盘拔他三寸不烂的嘴，去低身舔舐黄金椅上的天之化身。</p>
+<p>把人哄得服贴了，便也能仰着头看来去客，自喻是金贵的笼中鸟。</p>
+<p>这里跪着的红绸官员没人不恨他，管伊，这条皇上身边最会叫的狗。</p>
+<p>他是官拜一品的内政大臣，身形像腊排般瘦削，有人说这是心比天高，命比纸薄。有张精致的脸和两只灵活的脚，专门拿来下跪的。</p>
+<p>但他似乎并不在意这些刻薄，当下仆把官员连名签署的弹劾奏折递到他跟前，他只是打开，当作是品诗一般把玩，去细酌这满腔义愤填鹰。</p>
+<p>不久后，那些能人义士就收到了他专程批红的回折——他将好词句都勾起来，装了个表框，来感激他们对皇上的忠诚。</p>
+<p>与其说是权贵，倒不如说他是个佞臣，靠着大山不倒，踩在未亡人的脊背上抬轿，被他羞辱的“清流”们看着硬气，其实也不过是在他跟前做戏的下一批弄臣。</p>
+<p>殿下，您是四海威振的天子，我是您虔诚的走狗，为您承担骂名，为您踏步造花。</p>
+<p>世间无人不晓我们的名字，一对天造地设的恶徒。</p>
+</div></div></div></main><!-- 页脚 --><footer><p>© 2026 旭日堂</p></footer><!-- 图片灯箱：左键点图看大图 --><div id="oc-lightbox" hidden><img id="oc-lightbox-img" src="" alt=""><button id="oc-lightbox-close" type="button" aria-label="关闭">✕</button></div><style>
+      #oc-lightbox { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+      #oc-lightbox[hidden] { display: none; }
+      #oc-lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 4px; }
+      #oc-lightbox-close { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.18); color: #fff; font-size: 20px; cursor: pointer; }
+    </style><script>
+      (function () {
+        var lb = document.getElementById('oc-lightbox');
+        var img = document.getElementById('oc-lightbox-img');
+        if (!lb) return;
+        function close() { lb.hidden = true; img.removeAttribute('src'); }
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'IMG' && !t.closest('a') && !t.closest('#oc-edit-overlay') && t.id !== 'oc-lightbox-img') {
+            var src = t.getAttribute('src');
+            if (src) { img.src = src; lb.hidden = false; }
+          }
+        });
+        document.getElementById('oc-lightbox-close').addEventListener('click', close);
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      })();
+    </script></body></html>

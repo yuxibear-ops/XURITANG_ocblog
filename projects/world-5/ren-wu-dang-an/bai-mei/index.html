@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="白枚"><title>白枚 · 俞城多云转晴</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.CnmPpOUV.css"></head><body class="world-5"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">关于</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><div class="two-col"><aside class="sidebar"><!-- 顶部是世界名，点它回到专栏首页 --><a class="sidebar-world" href="/XURITANG_ocblog/projects/world-5/">俞城多云转晴</a><!-- 栏目列表 --><nav><a href="/XURITANG_ocblog/projects/world-5/shi-jian-xian/">时间线</a><a href="/XURITANG_ocblog/projects/world-5/ren-wu-dang-an/">人物档案</a><a href="/XURITANG_ocblog/projects/world-5/an-xi-ji-shi/">安溪纪事</a><a href="/XURITANG_ocblog/projects/world-5/yu-cheng-yi-bei/">俞城以北</a></nav></aside><div class="content"><h1>白枚</h1><!-- 信息列表 --><ul class="char-info"><li><span>身份</span>西尔科技员工</li><li><span>出生年</span>1996年</li><li><span>性别</span>女</li><li><span>生日</span>2月16日</li><li><span>身高</span>164cm</li><li><span>相关文章</span>《boss吵架，秘书遭殃》</li></ul><p class="char-role">薛晓连的秘书，干活又快又好，梦想是挣大钱裸辞环游世界。</p><!-- 背景介绍 --><div class="character-content"><p>*收到母公司offer时有多高兴，现在就有多想死。
+*意识到自己真的被两位boss当女儿养，算了接受这个设定。</p>
+</div></div></div></main><!-- 页脚 --><footer><p>© 2026 旭日堂</p></footer><!-- 图片灯箱：左键点图看大图 --><div id="oc-lightbox" hidden><img id="oc-lightbox-img" src="" alt=""><button id="oc-lightbox-close" type="button" aria-label="关闭">✕</button></div><style>
+      #oc-lightbox { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+      #oc-lightbox[hidden] { display: none; }
+      #oc-lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 4px; }
+      #oc-lightbox-close { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.18); color: #fff; font-size: 20px; cursor: pointer; }
+    </style><script>
+      (function () {
+        var lb = document.getElementById('oc-lightbox');
+        var img = document.getElementById('oc-lightbox-img');
+        if (!lb) return;
+        function close() { lb.hidden = true; img.removeAttribute('src'); }
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'IMG' && !t.closest('a') && !t.closest('#oc-edit-overlay') && t.id !== 'oc-lightbox-img') {
+            var src = t.getAttribute('src');
+            if (src) { img.src = src; lb.hidden = false; }
+          }
+        });
+        document.getElementById('oc-lightbox-close').addEventListener('click', close);
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      })();
+    </script></body></html>

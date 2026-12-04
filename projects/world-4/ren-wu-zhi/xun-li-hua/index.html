@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="寻丽花"><title>寻丽花 · 科学主义</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.CnmPpOUV.css"></head><body class="world-4"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">关于</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><div class="two-col"><aside class="sidebar"><!-- 顶部是世界名，点它回到专栏首页 --><a class="sidebar-world" href="/XURITANG_ocblog/projects/world-4/">科学主义</a><!-- 栏目列表 --><nav><a href="/XURITANG_ocblog/projects/world-4/scientism-overview/">世界观总览</a><a href="/XURITANG_ocblog/projects/world-4/ren-wu-zhi/">人物志</a><a href="/XURITANG_ocblog/projects/world-4/leng-dong-huan-jue/">冷冻幻觉</a><a href="/XURITANG_ocblog/projects/world-4/zhou-xin-ma-xi-tuan/">轴心马戏团</a><a href="/XURITANG_ocblog/projects/world-4/cai-chuang-pu-ke-pai/">彩窗扑克牌</a></nav></aside><div class="content"><h1>寻丽花</h1><!-- 信息列表 --><ul class="char-info"><li><span>身份</span>洛姆坎大学学生</li><li><span>出生年</span>AG345年</li><li><span>性别</span>女</li><li><span>生日</span>6月4日</li><li><span>身高</span>160cm</li></ul><!-- 背景介绍 --><div class="character-content"><p>飓风实验室中某批仿生人计划意识体，实验要求仿生人融入人类社会，以观测对人群的适应拟合能力。很遗憾这批造物很快就遭遇到人类的排挤与刁难，包括行为举止在学生中略显做作的“寻丽花”。但她无法以正确的逻辑判断问题根源，最后得出因为自己不够“美丽”，才会使得自己不被认可，于是将人生目标切换为“寻找世上最美丽的世物”。</p>
+</div></div></div></main><!-- 页脚 --><footer><p>© 2026 旭日堂</p></footer><!-- 图片灯箱：左键点图看大图 --><div id="oc-lightbox" hidden><img id="oc-lightbox-img" src="" alt=""><button id="oc-lightbox-close" type="button" aria-label="关闭">✕</button></div><style>
+      #oc-lightbox { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+      #oc-lightbox[hidden] { display: none; }
+      #oc-lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 4px; }
+      #oc-lightbox-close { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.18); color: #fff; font-size: 20px; cursor: pointer; }
+    </style><script>
+      (function () {
+        var lb = document.getElementById('oc-lightbox');
+        var img = document.getElementById('oc-lightbox-img');
+        if (!lb) return;
+        function close() { lb.hidden = true; img.removeAttribute('src'); }
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'IMG' && !t.closest('a') && !t.closest('#oc-edit-overlay') && t.id !== 'oc-lightbox-img') {
+            var src = t.getAttribute('src');
+            if (src) { img.src = src; lb.hidden = false; }
+          }
+        });
+        document.getElementById('oc-lightbox-close').addEventListener('click', close);
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      })();
+    </script></body></html>

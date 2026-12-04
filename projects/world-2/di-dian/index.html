@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="持节云中，何日遣冯唐"><title>遣唐 · 建筑群：故事发生的地点</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.CnmPpOUV.css"></head><body class="world-2"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">关于</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><div class="two-col"><aside class="sidebar"><!-- 顶部是世界名，点它回到专栏首页 --><a class="sidebar-world" href="/XURITANG_ocblog/projects/world-2/">遣唐</a><!-- 栏目列表 --><nav><a href="/XURITANG_ocblog/projects/world-2/di-wang/">帝王纪史一览</a><a href="/XURITANG_ocblog/projects/world-2/di-dian/">建筑群</a><a href="/XURITANG_ocblog/projects/world-2/tong-jian/">铜鉴实纪</a><a href="/XURITANG_ocblog/projects/world-2/feng-jian-yu-nie/">封建余孽</a><a href="/XURITANG_ocblog/projects/world-2/ai-wang-fu/">艾王府</a><a href="/XURITANG_ocblog/projects/world-2/ren-wu-cha-hua/">人物插画</a><a href="/XURITANG_ocblog/projects/world-2/ren-wu-xiao-ba-ji/">人物小吧唧</a></nav></aside><div class="content"><h1>建筑群</h1><div class="section-body"><h3 id="紫荆皇城">紫荆皇城</h3>
+<p>梁太祖苏祁主持修建，1513年开公，1515年夏建成。</p>
+<h3 id="京都文务院">京都文务院</h3>
+<p>梁朝文书机构，设有史馆（修撰史书）、翰文院（起草诏令）、随务院（读物印刷出版）等职院。</p>
+<h3 id="艾王府">艾王府</h3>
+<p>又称离北王府，遣唐7年离北王艾承镛去世，世子艾暨袭爵。</p>
+<h3 id="春逢苑">春逢苑</h3>
+<p>侑江最有名的戏班之一，班主梅叁笑。</p>
+<h3 id="旭日堂">旭日堂</h3>
+<p>京都南坊的药馆。</p>
+<h3 id="青玉殿">青玉殿</h3>
+<p>大梁首富谢家麾下产业。</p>
+</div></div></div></main><!-- 页脚 --><footer><p>© 2026 旭日堂</p></footer><!-- 图片灯箱：左键点图看大图 --><div id="oc-lightbox" hidden><img id="oc-lightbox-img" src="" alt=""><button id="oc-lightbox-close" type="button" aria-label="关闭">✕</button></div><style>
+      #oc-lightbox { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+      #oc-lightbox[hidden] { display: none; }
+      #oc-lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 4px; }
+      #oc-lightbox-close { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.18); color: #fff; font-size: 20px; cursor: pointer; }
+    </style><script>
+      (function () {
+        var lb = document.getElementById('oc-lightbox');
+        var img = document.getElementById('oc-lightbox-img');
+        if (!lb) return;
+        function close() { lb.hidden = true; img.removeAttribute('src'); }
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'IMG' && !t.closest('a') && !t.closest('#oc-edit-overlay') && t.id !== 'oc-lightbox-img') {
+            var src = t.getAttribute('src');
+            if (src) { img.src = src; lb.hidden = false; }
+          }
+        });
+        document.getElementById('oc-lightbox-close').addEventListener('click', close);
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      })();
+    </script></body></html>
