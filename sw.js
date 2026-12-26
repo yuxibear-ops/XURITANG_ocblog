@@ -21,9 +21,9 @@ async function warmShell() {
   const core = [
     scoped('./'),
     scoped('manifest.webmanifest'),
-    scoped('icons/icon-192.png'),
-    scoped('icons/icon-512.png'),
-    scoped('icons/apple-touch-icon.png'),
+    scoped('icons/icon-192.png?v=2'),
+    scoped('icons/icon-512.png?v=2'),
+    scoped('icons/apple-touch-icon.png?v=2'),
     scoped('fonts/NotoSerifSC-VF.subset.woff2')
   ];
 
