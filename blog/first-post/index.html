@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"><meta name="description" content="这是博客的第一篇示例文章"><title>我的第一篇文章</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.C0shbC8x.css"></head><body class><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">诗歌集</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><article><h1>我的第一篇文章</h1><time datetime="2026-09-29T00:00:00.000Z">2026/9/29</time><h2 id="你好世界">你好，世界</h2>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"><meta name="description" content="这是博客的第一篇示例文章"><link rel="preload" href="/XURITANG_ocblog/fonts/NotoSerifSC-VF.subset.woff2" as="font" type="font/woff2" crossorigin><title>我的第一篇文章</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.BqOvmiOC.css"></head><body class><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">诗歌集</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><article><h1>我的第一篇文章</h1><time datetime="2026-09-29T00:00:00.000Z">2026/9/29</time><h2 id="你好世界">你好，世界</h2>
 <p>欢迎来到我的博客！这是一篇示例文章，用 <strong>Markdown</strong> 编写。</p>
 <p>你可以：</p>
 <ul>
@@ -8,26 +8,395 @@
 </ul>
 <h3 id="下一步">下一步</h3>
 <p>打开 <code>src/content/blog/</code> 目录，把这个文件改成你的内容，或者新建一篇 <code>.md</code> 文件。</p>
-</article></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 图片灯箱：左键点图看大图 --><div id="oc-lightbox" hidden><img id="oc-lightbox-img" src="" alt=""><button id="oc-lightbox-close" type="button" aria-label="关闭">✕</button></div><style>
-      #oc-lightbox { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+</article></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 图片灯箱：点图看大图，可缩放、拖动与双指捏合 --><div id="oc-lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden><img id="oc-lightbox-img" src="" alt="" draggable="false"><div id="oc-lightbox-tools" role="group" aria-label="图片缩放"><button id="oc-zoom-out" type="button" aria-label="缩小图片">−</button><button id="oc-zoom-reset" type="button" aria-label="还原图片大小">100%</button><button id="oc-zoom-in" type="button" aria-label="放大图片">＋</button></div><button id="oc-lightbox-close" type="button" aria-label="关闭图片预览">✕</button></div><style>
+      #oc-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: rgba(8, 7, 10, .94);
+        cursor: zoom-out;
+        touch-action: none;
+        overscroll-behavior: contain;
+        user-select: none;
+        -webkit-user-select: none;
+      }
       #oc-lightbox[hidden] { display: none; }
-      #oc-lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 4px; }
-      #oc-lightbox-close { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,.18); color: #fff; font-size: 20px; cursor: pointer; }
+      html.oc-lightbox-open astro-dev-toolbar { visibility: hidden !important; pointer-events: none !important; }
+      #oc-lightbox-img {
+        display: block;
+        max-width: 92vw;
+        max-height: calc(100vh - 150px);
+        max-height: calc(100dvh - 150px);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 4px;
+        box-shadow: 0 18px 52px rgba(0, 0, 0, .42);
+        transform-origin: center center;
+        transition: transform .16s ease;
+        will-change: transform;
+        cursor: zoom-in;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+      }
+      #oc-lightbox.is-zoomed #oc-lightbox-img { cursor: grab; }
+      #oc-lightbox.is-interacting #oc-lightbox-img { transition: none; }
+      #oc-lightbox.is-dragging #oc-lightbox-img { cursor: grabbing; }
+      #oc-lightbox-close {
+        position: absolute;
+        top: max(18px, env(safe-area-inset-top));
+        right: max(18px, env(safe-area-inset-right));
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 50%;
+        background: rgba(34, 30, 33, .78);
+        color: #fff;
+        font-size: 19px;
+        line-height: 1;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+      #oc-lightbox-tools {
+        position: absolute;
+        left: 50%;
+        bottom: max(20px, env(safe-area-inset-bottom));
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px;
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 999px;
+        background: rgba(31, 28, 31, .82);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        transform: translateX(-50%);
+        touch-action: manipulation;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+      }
+      #oc-lightbox-tools button {
+        display: grid;
+        place-items: center;
+        min-width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #f8f2eb;
+        font-family: inherit;
+        font-size: 21px;
+        line-height: 1;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: background .18s ease, opacity .18s ease;
+      }
+      #oc-lightbox-tools button:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+      #oc-lightbox-tools button:disabled { opacity: .32; cursor: default; }
+      #oc-zoom-reset {
+        min-width: 66px !important;
+        width: 66px;
+        border-radius: 999px !important;
+        font-size: 12px !important;
+        letter-spacing: .04em;
+        font-variant-numeric: tabular-nums;
+      }
+      #oc-lightbox-close:hover { background: rgba(255, 255, 255, .2); }
+      #oc-lightbox-close:focus-visible,
+      #oc-lightbox-tools button:focus-visible { outline: 2px solid #d8b182; outline-offset: 2px; }
     </style><script>
       (function () {
         var lb = document.getElementById('oc-lightbox');
         var img = document.getElementById('oc-lightbox-img');
+        var tools = document.getElementById('oc-lightbox-tools');
+        var zoomOut = document.getElementById('oc-zoom-out');
+        var zoomReset = document.getElementById('oc-zoom-reset');
+        var zoomIn = document.getElementById('oc-zoom-in');
+        var closeBtn = document.getElementById('oc-lightbox-close');
         if (!lb) return;
-        function close() { lb.hidden = true; img.removeAttribute('src'); }
+
+        var MIN_SCALE = 1;
+        var MAX_SCALE = 5;
+        var scale = 1;
+        var tx = 0;
+        var ty = 0;
+        var baseW = 0;
+        var baseH = 0;
+        var pointers = new Map();
+        var drag = null;
+        var pinch = null;
+        var moved = false;
+        var tapStart = 0;
+        var tapX = 0;
+        var tapY = 0;
+        var lastTap = 0;
+        var lastTapX = 0;
+        var lastTapY = 0;
+        var suppressDblUntil = 0;
+        var opener = null;
+
+        function clamp(value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        }
+
+        function measure() {
+          if (!img.getAttribute('src')) return;
+          baseW = img.clientWidth;
+          baseH = img.clientHeight;
+        }
+
+        function clampPan() {
+          if (scale <= 1) {
+            tx = 0;
+            ty = 0;
+            return;
+          }
+          var maxX = Math.max(0, baseW * (scale - 1) / 2);
+          var maxY = Math.max(0, baseH * (scale - 1) / 2);
+          tx = clamp(tx, -maxX, maxX);
+          ty = clamp(ty, -maxY, maxY);
+        }
+
+        function render() {
+          img.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+          zoomReset.textContent = Math.round(scale * 100) + '%';
+          zoomReset.setAttribute('aria-label', '还原图片大小，当前 ' + Math.round(scale * 100) + '%');
+          zoomOut.disabled = scale <= MIN_SCALE + 0.001;
+          zoomIn.disabled = scale >= MAX_SCALE - 0.001;
+          lb.classList.toggle('is-zoomed', scale > 1.01);
+        }
+
+        function resetView() {
+          scale = 1;
+          tx = 0;
+          ty = 0;
+          clampPan();
+          render();
+        }
+
+        function zoomAt(nextScale, clientX, clientY) {
+          nextScale = clamp(nextScale, MIN_SCALE, MAX_SCALE);
+          if (Math.abs(nextScale - scale) < 0.001) return;
+
+          var rect = lb.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          var px = (typeof clientX === 'number' ? clientX : cx) - cx;
+          var py = (typeof clientY === 'number' ? clientY : cy) - cy;
+          var ratio = nextScale / scale;
+
+          tx = px - (px - tx) * ratio;
+          ty = py - (py - ty) * ratio;
+          scale = nextScale;
+          clampPan();
+          render();
+        }
+
+        function clearPointerState() {
+          pointers.clear();
+          drag = null;
+          pinch = null;
+          lb.classList.remove('is-interacting', 'is-dragging');
+        }
+
+        function close() {
+          if (lb.hidden) return;
+          lb.hidden = true;
+          document.documentElement.classList.remove('oc-lightbox-open');
+          document.documentElement.style.overflow = '';
+          clearPointerState();
+          img.removeAttribute('src');
+          img.style.transform = '';
+          scale = 1;
+          tx = 0;
+          ty = 0;
+          if (opener && typeof opener.focus === 'function') opener.focus();
+          opener = null;
+        }
+
+        function open(source, alt, origin) {
+          opener = origin || null;
+          scale = 1;
+          tx = 0;
+          ty = 0;
+          img.style.transform = '';
+          img.src = source;
+          img.alt = alt || '';
+          lb.hidden = false;
+          document.documentElement.classList.add('oc-lightbox-open');
+          document.documentElement.style.overflow = 'hidden';
+          render();
+          closeBtn.focus();
+        }
+
         document.addEventListener('click', function (e) {
           var t = e.target;
           if (t && t.tagName === 'IMG' && !t.closest('a') && !t.closest('#oc-edit-overlay') && t.id !== 'oc-lightbox-img') {
             var src = t.getAttribute('src');
-            if (src) { img.src = src; lb.hidden = false; }
+            if (src) open(src, t.getAttribute('alt'), t);
           }
         });
-        document.getElementById('oc-lightbox-close').addEventListener('click', close);
+
+        img.addEventListener('load', function () {
+          if (lb.hidden) return;
+          measure();
+          resetView();
+        });
+
+        img.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+        zoomOut.addEventListener('click', function (e) {
+          e.stopPropagation();
+          zoomAt(scale / 1.35);
+        });
+
+        zoomIn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          zoomAt(scale * 1.35);
+        });
+
+        zoomReset.addEventListener('click', function (e) {
+          e.stopPropagation();
+          resetView();
+        });
+
+        tools.addEventListener('click', function (e) { e.stopPropagation(); });
+        tools.addEventListener('wheel', function (e) { e.stopPropagation(); });
+        closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+
+        lb.addEventListener('wheel', function (e) {
+          if (lb.hidden) return;
+          e.preventDefault();
+          var delta = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+          zoomAt(scale * Math.exp(-delta * 0.0015), e.clientX, e.clientY);
+        }, { passive: false });
+
+        img.addEventListener('dblclick', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (performance.now() < suppressDblUntil) return;
+          if (scale > 1.05) resetView();
+          else zoomAt(2, e.clientX, e.clientY);
+        });
+
+        img.addEventListener('pointerdown', function (e) {
+          if (lb.hidden || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          e.preventDefault();
+          try { img.setPointerCapture(e.pointerId); } catch (_) {}
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          lb.classList.add('is-interacting');
+
+          if (pointers.size === 1) {
+            moved = false;
+            drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+            pinch = null;
+            if (e.pointerType === 'touch') {
+              tapStart = performance.now();
+              tapX = e.clientX;
+              tapY = e.clientY;
+            }
+          } else if (pointers.size === 2) {
+            var pts = Array.from(pointers.values());
+            var dx = pts[0].x - pts[1].x;
+            var dy = pts[0].y - pts[1].y;
+            pinch = { distance: Math.hypot(dx, dy), scale: scale };
+            drag = null;
+            moved = true;
+          }
+        });
+
+        img.addEventListener('pointermove', function (e) {
+          if (!pointers.has(e.pointerId)) return;
+          e.preventDefault();
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (pointers.size === 2 && pinch) {
+            var pts = Array.from(pointers.values());
+            var dx = pts[0].x - pts[1].x;
+            var dy = pts[0].y - pts[1].y;
+            var distance = Math.hypot(dx, dy);
+            if (pinch.distance > 0) {
+              var midX = (pts[0].x + pts[1].x) / 2;
+              var midY = (pts[0].y + pts[1].y) / 2;
+              zoomAt(pinch.scale * distance / pinch.distance, midX, midY);
+            }
+            moved = true;
+            return;
+          }
+
+          if (pointers.size === 1 && drag && drag.id === e.pointerId) {
+            var moveX = e.clientX - drag.x;
+            var moveY = e.clientY - drag.y;
+            if (e.pointerType === 'touch' && Math.hypot(e.clientX - tapX, e.clientY - tapY) > 8) moved = true;
+            if (Math.abs(moveX) + Math.abs(moveY) > 2) moved = true;
+            if (scale > 1) {
+              tx += moveX;
+              ty += moveY;
+              clampPan();
+              render();
+              lb.classList.add('is-dragging');
+            }
+            drag.x = e.clientX;
+            drag.y = e.clientY;
+          }
+        });
+
+        function endPointer(e) {
+          if (!pointers.has(e.pointerId)) return;
+          var wasTouch = e.pointerType === 'touch';
+          pointers.delete(e.pointerId);
+          lb.classList.remove('is-dragging');
+
+          if (pointers.size === 1) {
+            var remainingId = Array.from(pointers.keys())[0];
+            var remaining = pointers.get(remainingId);
+            drag = { id: remainingId, x: remaining.x, y: remaining.y };
+            pinch = null;
+            moved = true;
+          } else if (pointers.size === 0) {
+            drag = null;
+            pinch = null;
+            setTimeout(function () { lb.classList.remove('is-interacting'); }, 0);
+
+            if (wasTouch && !moved && performance.now() - tapStart < 300) {
+              var now = performance.now();
+              if (now - lastTap < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 32) {
+                suppressDblUntil = now + 500;
+                lastTap = 0;
+                if (scale > 1.05) resetView();
+                else zoomAt(2, e.clientX, e.clientY);
+              } else {
+                lastTap = now;
+                lastTapX = e.clientX;
+                lastTapY = e.clientY;
+              }
+            }
+          }
+        }
+
+        img.addEventListener('pointerup', endPointer);
+        img.addEventListener('pointercancel', endPointer);
+
         lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        window.addEventListener('resize', function () {
+          if (lb.hidden) return;
+          measure();
+          clampPan();
+          render();
+        });
       })();
     </script></body></html>
