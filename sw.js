@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'xuritang-app-shell-v3';
-const RUNTIME_CACHE = 'xuritang-runtime-v3';
+const SHELL_CACHE = 'xuritang-app-shell-v4';
+const RUNTIME_CACHE = 'xuritang-runtime-v4';
 const scope = self.registration.scope;
 
 function scoped(path) {
@@ -79,21 +79,26 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then(async (response) => {
-          if (response && response.ok) {
-            const cache = await caches.open(RUNTIME_CACHE);
-            await cache.put(request, response.clone());
-          }
-          return response;
-        })
-        .catch(async () => {
-          return (
-            (await caches.match(request)) ||
-            (await caches.match(scoped('./'))) ||
-            Response.error()
-          );
-        })
+      (async () => {
+        const cached =
+          (await caches.match(request)) ||
+          (await caches.match(scoped('./')));
+        const network = fetch(request)
+          .then(async (response) => {
+            if (response && response.ok) {
+              const cache = await caches.open(RUNTIME_CACHE);
+              await cache.put(request, response.clone());
+            }
+            return response;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(network);
+          return cached;
+        }
+        return (await network) || Response.error();
+      })()
     );
     return;
   }
