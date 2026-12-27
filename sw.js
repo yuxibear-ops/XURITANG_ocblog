@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'xuritang-app-shell-v2';
-const RUNTIME_CACHE = 'xuritang-runtime-v2';
+const SHELL_CACHE = 'xuritang-app-shell-v3';
+const RUNTIME_CACHE = 'xuritang-runtime-v3';
 const scope = self.registration.scope;
 
 function scoped(path) {
@@ -24,7 +24,7 @@ async function warmShell() {
     scoped('icons/icon-192.png?v=2'),
     scoped('icons/icon-512.png?v=2'),
     scoped('icons/apple-touch-icon.png?v=2'),
-    scoped('fonts/NotoSerifSC-VF.subset.woff2')
+    scoped('fonts/NotoSerifSC-VF.subset.woff2?v=2')
   ];
 
   await Promise.allSettled(core.map((url) => cacheResponse(cache, url)));
