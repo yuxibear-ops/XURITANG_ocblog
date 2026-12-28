@@ -7,7 +7,8 @@
       var next = document.querySelector('.world-carousel-next');
       var progress = document.querySelector('.world-carousel-progress span');
       var dragging = false;
-      var dragged = false;
+      var dragMoved = false;
+      var suppressClick = false;
       var startX = 0;
       var startLeft = 0;
       var ticking = false;
@@ -70,17 +71,17 @@
       carousel.addEventListener('pointerdown', function (e) {
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
         dragging = true;
-        dragged = false;
+        dragMoved = false;
+        suppressClick = false;
         startX = e.clientX;
         startLeft = carousel.scrollLeft;
         carousel.classList.add('is-dragging');
-        try { carousel.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
-      carousel.addEventListener('pointermove', function (e) {
+      window.addEventListener('pointermove', function (e) {
         if (!dragging) return;
         var distance = e.clientX - startX;
-        if (Math.abs(distance) > 4) dragged = true;
+        if (Math.abs(distance) > 8) dragMoved = true;
         carousel.scrollLeft = startLeft - distance;
       });
 
@@ -88,16 +89,20 @@
         if (!dragging) return;
         dragging = false;
         carousel.classList.remove('is-dragging');
-        try { carousel.releasePointerCapture(e.pointerId); } catch (_) {}
-        if (dragged) setTimeout(function () { dragged = false; }, 0);
+        if (dragMoved) {
+          suppressClick = true;
+          setTimeout(function () { suppressClick = false; }, 80);
+        }
+        dragMoved = false;
       }
 
-      carousel.addEventListener('pointerup', endDrag);
-      carousel.addEventListener('pointercancel', endDrag);
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
       carousel.addEventListener('click', function (e) {
-        if (dragged) {
+        if (suppressClick) {
           e.preventDefault();
           e.stopPropagation();
+          suppressClick = false;
         }
       }, true);
       carousel.addEventListener('dragstart', function (e) { e.preventDefault(); });
