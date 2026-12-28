@@ -1,4 +1,115 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="description" content="旭日堂"><meta name="theme-color" content="#0b0a0d"><meta name="application-name" content="旭日堂"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="旭日堂"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="/XURITANG_ocblog/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/XURITANG_ocblog/icons/favicon-32.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/XURITANG_ocblog/icons/apple-touch-icon.png?v=2"><title>⌘ 旭日堂 ⌘</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.WLRGfB4f.css"></head><body class="home" data-base="/XURITANG_ocblog/"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">诗歌集</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><section class="hero"><h1>⌘ 旭日堂 ⌘</h1><p>- 欢迎光临 -</p><p>「这里是旭白的OC博客，点击相应内容即可查看不同世界观合集」</p><p>欲探此间风鎏京华门</p><p>实自在心间生，处处皆奇尘</p><p>最后更新：2026/12/26</p></section><section><h2>♔ 世界观</h2><div class="grid-wide"><a class="card" href="/XURITANG_ocblog/projects/world-2/"><img src="/XURITANG_ocblog/images/遣唐.jpg" alt="遣唐" loading="eager" decoding="async" fetchpriority="high"><div class="card-body"><h3>遣唐</h3><p>持节云中，何日遣冯唐</p></div></a><a class="card" href="/XURITANG_ocblog/projects/world-1/"><img src="/XURITANG_ocblog/images/九斋.jpg" alt="九斋" loading="eager" decoding="async" fetchpriority="high"><div class="card-body"><h3>九斋</h3><p>魔幻现实主义世界，真阴间人的日常生活</p></div></a><a class="card" href="/XURITANG_ocblog/projects/world-6/"><img src="/XURITANG_ocblog/images/鎏莺靡音.jpg" alt="鎏莺靡音" loading="lazy" decoding="async" fetchpriority="low"><div class="card-body"><h3>鎏莺靡音</h3><p>莺歌鎏金缱绻民国40年</p></div></a><a class="card" href="/XURITANG_ocblog/projects/world-3/"><img src="/XURITANG_ocblog/images/神之赎.jpg" alt="神之赎" loading="lazy" decoding="async" fetchpriority="low"><div class="card-body"><h3>神之赎</h3><p>May the Princess bless you</p></div></a><a class="card" href="/XURITANG_ocblog/projects/world-5/"><img src="/XURITANG_ocblog/images/俞城多云转晴.jpg" alt="俞城多云转晴" loading="lazy" decoding="async" fetchpriority="low"><div class="card-body"><h3>俞城多云转晴</h3><p>在怀念俞城的雷雨天，还是过去的天晴</p></div></a><a class="card" href="/XURITANG_ocblog/projects/world-7/"><div class="card-body"><h3>平平无奇的都市</h3><p>还有“平平无奇”的故事</p></div></a><a class="card" href="/XURITANG_ocblog/projects/world-4/"><img src="/XURITANG_ocblog/images/科学主义.jpg" alt="科学主义" loading="lazy" decoding="async" fetchpriority="low"><div class="card-body"><h3>科学主义</h3><p>地球始终辉煌，人类永垂不朽</p></div></a></div></section></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 安装到手机桌面（Chromium 自动出现，iPhone 显示 Safari 操作提示） --><button id="oc-install-btn" type="button" hidden aria-label="安装旭日堂到手机桌面"><span aria-hidden="true">↓</span><span>安装到桌面</span></button><div id="oc-install-tip" role="dialog" aria-modal="true" aria-labelledby="oc-install-tip-title" hidden><div id="oc-install-tip-card"><button id="oc-install-tip-close" type="button" aria-label="关闭安装提示">✕</button><strong id="oc-install-tip-title">把旭日堂装到手机桌面</strong><p>在 Safari 底部点「分享」，再选择「添加到主屏幕」。</p></div></div><!-- 图片灯箱：点图看大图，可缩放、拖动与双指捏合 --><div id="oc-lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden><img id="oc-lightbox-img" src="" alt="" draggable="false"><div id="oc-lightbox-tools" role="group" aria-label="图片缩放"><button id="oc-zoom-out" type="button" aria-label="缩小图片">−</button><button id="oc-zoom-reset" type="button" aria-label="还原图片大小">100%</button><button id="oc-zoom-in" type="button" aria-label="放大图片">＋</button></div><button id="oc-lightbox-close" type="button" aria-label="关闭图片预览">✕</button></div><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="description" content="旭日堂"><meta name="theme-color" content="#0b0a0d"><meta name="application-name" content="旭日堂"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="旭日堂"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="/XURITANG_ocblog/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/XURITANG_ocblog/icons/favicon-32.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/XURITANG_ocblog/icons/apple-touch-icon.png?v=2"><title>⌘ 旭日堂 ⌘</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.eLmVF4WJ.css"></head><body class="home" data-base="/XURITANG_ocblog/"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">诗歌集</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><section class="hero"><h1>⌘ 旭日堂 ⌘</h1><p>- 欢迎光临 -</p><p>「这里是旭白的OC博客，点击相应内容即可查看不同世界观合集」</p><p>欲探此间风鎏京华门</p><p>实自在心间生，处处皆奇尘</p><p>最后更新：2026/12/26</p></section><section class="world-gallery"><h2>♔ 世界观</h2><div class="world-carousel-shell"><button class="world-carousel-arrow world-carousel-prev" type="button" aria-label="查看左边的世界观">◀</button><div class="world-carousel" tabindex="0" aria-label="左右滑动或点击箭头浏览世界观"><div class="grid-wide world-carousel-track"><a class="card world-slide" href="/XURITANG_ocblog/projects/world-2/" draggable="false"><div class="world-slide-frame"><img src="/XURITANG_ocblog/images/遣唐.jpg" alt="遣唐" loading="eager" decoding="async" fetchpriority="high" draggable="false"></div><div class="card-body world-slide-copy"><h3>遣唐</h3><span class="world-slide-rule" aria-hidden="true"></span><p>持节云中，何日遣冯唐</p></div></a><a class="card world-slide" href="/XURITANG_ocblog/projects/world-1/" draggable="false"><div class="world-slide-frame"><img src="/XURITANG_ocblog/images/九斋.jpg" alt="九斋" loading="eager" decoding="async" fetchpriority="high" draggable="false"></div><div class="card-body world-slide-copy"><h3>九斋</h3><span class="world-slide-rule" aria-hidden="true"></span><p>魔幻现实主义世界，真阴间人的日常生活</p></div></a><a class="card world-slide" href="/XURITANG_ocblog/projects/world-6/" draggable="false"><div class="world-slide-frame"><img src="/XURITANG_ocblog/images/鎏莺靡音.jpg" alt="鎏莺靡音" loading="eager" decoding="async" fetchpriority="high" draggable="false"></div><div class="card-body world-slide-copy"><h3>鎏莺靡音</h3><span class="world-slide-rule" aria-hidden="true"></span><p>莺歌鎏金缱绻民国40年</p></div></a><a class="card world-slide" href="/XURITANG_ocblog/projects/world-3/" draggable="false"><div class="world-slide-frame"><img src="/XURITANG_ocblog/images/神之赎.jpg" alt="神之赎" loading="eager" decoding="async" fetchpriority="high" draggable="false"></div><div class="card-body world-slide-copy"><h3>神之赎</h3><span class="world-slide-rule" aria-hidden="true"></span><p>May the Princess bless you</p></div></a><a class="card world-slide" href="/XURITANG_ocblog/projects/world-5/" draggable="false"><div class="world-slide-frame"><img src="/XURITANG_ocblog/images/俞城多云转晴.jpg" alt="俞城多云转晴" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></div><div class="card-body world-slide-copy"><h3>俞城多云转晴</h3><span class="world-slide-rule" aria-hidden="true"></span><p>在怀念俞城的雷雨天，还是过去的天晴</p></div></a><a class="card world-slide" href="/XURITANG_ocblog/projects/world-7/" draggable="false"><div class="world-slide-frame"><img src="/XURITANG_ocblog/images/都市.jpg" alt="平平无奇的都市" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></div><div class="card-body world-slide-copy"><h3>平平无奇的都市</h3><span class="world-slide-rule" aria-hidden="true"></span><p>还有“平平无奇”的故事</p></div></a><a class="card world-slide" href="/XURITANG_ocblog/projects/world-4/" draggable="false"><div class="world-slide-frame"><img src="/XURITANG_ocblog/images/科学主义.jpg" alt="科学主义" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></div><div class="card-body world-slide-copy"><h3>科学主义</h3><span class="world-slide-rule" aria-hidden="true"></span><p>地球始终辉煌，人类永垂不朽</p></div></a></div></div><button class="world-carousel-arrow world-carousel-next" type="button" aria-label="查看右边的世界观">▶</button><div class="world-carousel-progress" aria-hidden="true"><span></span></div></div></section><script>
+    (function () {
+      var carousel = document.querySelector('.world-carousel');
+      if (!carousel) return;
+      var track = carousel.querySelector('.world-carousel-track');
+      var prev = document.querySelector('.world-carousel-prev');
+      var next = document.querySelector('.world-carousel-next');
+      var progress = document.querySelector('.world-carousel-progress span');
+      var dragging = false;
+      var dragged = false;
+      var startX = 0;
+      var startLeft = 0;
+      var ticking = false;
+
+      function maxScroll() {
+        return Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+      }
+
+      function stepSize() {
+        var first = track.querySelector('.world-slide');
+        if (!first) return carousel.clientWidth * 0.8;
+        var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+        return first.getBoundingClientRect().width + gap;
+      }
+
+      function updateProgress() {
+        if (!progress) return;
+        var max = maxScroll();
+        var visible = carousel.clientWidth / Math.max(carousel.scrollWidth, 1);
+        var width = Math.min(100, Math.max(18, visible * 100));
+        var ratio = max > 0 ? carousel.scrollLeft / max : 0;
+        progress.style.width = width + '%';
+        progress.style.transform = 'translateX(' + (ratio * ((100 - width) / width) * 100) + '%)';
+      }
+
+      function requestProgress() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          updateProgress();
+        });
+      }
+
+      next.addEventListener('click', function () {
+        if (carousel.scrollLeft >= maxScroll() - 2) {
+          carousel.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          carousel.scrollBy({ left: stepSize(), behavior: 'smooth' });
+        }
+      });
+
+      prev.addEventListener('click', function () {
+        if (carousel.scrollLeft <= 2) {
+          carousel.scrollTo({ left: maxScroll(), behavior: 'smooth' });
+        } else {
+          carousel.scrollBy({ left: -stepSize(), behavior: 'smooth' });
+        }
+      });
+
+      carousel.addEventListener('wheel', function (e) {
+        var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        var max = maxScroll();
+        if ((delta < 0 && carousel.scrollLeft > 0) || (delta > 0 && carousel.scrollLeft < max - 1)) {
+          e.preventDefault();
+          carousel.scrollLeft += delta;
+        }
+      }, { passive: false });
+
+      carousel.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        dragging = true;
+        dragged = false;
+        startX = e.clientX;
+        startLeft = carousel.scrollLeft;
+        carousel.classList.add('is-dragging');
+        try { carousel.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      carousel.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var distance = e.clientX - startX;
+        if (Math.abs(distance) > 4) dragged = true;
+        carousel.scrollLeft = startLeft - distance;
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        carousel.classList.remove('is-dragging');
+        try { carousel.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (dragged) setTimeout(function () { dragged = false; }, 0);
+      }
+
+      carousel.addEventListener('pointerup', endDrag);
+      carousel.addEventListener('pointercancel', endDrag);
+      carousel.addEventListener('click', function (e) {
+        if (dragged) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+      carousel.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      carousel.addEventListener('scroll', requestProgress, { passive: true });
+      carousel.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+      });
+      window.addEventListener('resize', requestProgress);
+      updateProgress();
+    })();
+  </script></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 安装到手机桌面（Chromium 自动出现，iPhone 显示 Safari 操作提示） --><button id="oc-install-btn" type="button" hidden aria-label="安装旭日堂到手机桌面"><span aria-hidden="true">↓</span><span>安装到桌面</span></button><div id="oc-install-tip" role="dialog" aria-modal="true" aria-labelledby="oc-install-tip-title" hidden><div id="oc-install-tip-card"><button id="oc-install-tip-close" type="button" aria-label="关闭安装提示">✕</button><strong id="oc-install-tip-title">把旭日堂装到手机桌面</strong><p>在 Safari 底部点「分享」，再选择「添加到主屏幕」。</p></div></div><!-- 图片灯箱：点图看大图，可缩放、拖动与双指捏合 --><div id="oc-lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden><img id="oc-lightbox-img" src="" alt="" draggable="false"><div id="oc-lightbox-tools" role="group" aria-label="图片缩放"><button id="oc-zoom-out" type="button" aria-label="缩小图片">−</button><button id="oc-zoom-reset" type="button" aria-label="还原图片大小">100%</button><button id="oc-zoom-in" type="button" aria-label="放大图片">＋</button></div><button id="oc-lightbox-close" type="button" aria-label="关闭图片预览">✕</button></div><style>
       #oc-lightbox {
         position: fixed;
         inset: 0;
