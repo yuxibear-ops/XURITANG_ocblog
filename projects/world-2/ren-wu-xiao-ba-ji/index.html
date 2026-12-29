@@ -662,7 +662,7 @@
 
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function () {
-            navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () {});
+            navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' }).catch(function () {});
           });
         }
       })();</script></body></html>
