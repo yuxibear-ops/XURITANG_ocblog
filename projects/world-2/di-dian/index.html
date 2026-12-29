@@ -590,7 +590,13 @@
 
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function () {
-            navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' }).catch(function () {});
+            var hadController = !!navigator.serviceWorker.controller;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              if (hadController) window.location.reload();
+            });
+            navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' })
+              .then(function (registration) { return registration.update(); })
+              .catch(function () {});
           });
         }
       })();</script></body></html>
