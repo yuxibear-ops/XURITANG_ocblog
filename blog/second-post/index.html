@@ -2,7 +2,7 @@
 <blockquote>
 <p>保持简单，持续输出。</p>
 </blockquote>
-</article></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 安装到手机桌面（Chromium 自动出现，iPhone 显示 Safari 操作提示） --><button id="oc-install-btn" type="button" hidden aria-label="安装旭日堂到手机桌面"><span aria-hidden="true">↓</span><span>安装到桌面</span></button><div id="oc-install-tip" role="dialog" aria-modal="true" aria-labelledby="oc-install-tip-title" hidden><div id="oc-install-tip-card"><button id="oc-install-tip-close" type="button" aria-label="关闭安装提示">✕︎</button><strong id="oc-install-tip-title">把旭日堂装到手机桌面</strong><p>在 Safari 底部点「分享」，再选择「添加到主屏幕」。</p></div></div><button id="oc-deploy-btn" type="button" aria-label="一键部署到 GitHub"><span aria-hidden="true">⇧</span><span id="oc-deploy-btn-label">一键部署</span></button><div id="oc-deploy-message" role="status" aria-live="polite" hidden></div><!-- 图片灯箱：点图看大图，可缩放、拖动与双指捏合 --><div id="oc-lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden><img id="oc-lightbox-img" src="" alt="" draggable="false"><div id="oc-lightbox-tools" role="group" aria-label="图片缩放"><button id="oc-zoom-out" type="button" aria-label="缩小图片">−</button><button id="oc-zoom-reset" type="button" aria-label="还原图片大小">100%</button><button id="oc-zoom-in" type="button" aria-label="放大图片">＋</button></div><button id="oc-lightbox-close" type="button" aria-label="关闭图片预览">✕︎</button></div><style>
+</article></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 安装到手机桌面（Chromium 自动出现，iPhone 显示 Safari 操作提示） --><button id="oc-install-btn" type="button" hidden aria-label="安装旭日堂到手机桌面"><span aria-hidden="true">↓</span><span>安装到桌面</span></button><div id="oc-install-tip" role="dialog" aria-modal="true" aria-labelledby="oc-install-tip-title" hidden><div id="oc-install-tip-card"><button id="oc-install-tip-close" type="button" aria-label="关闭安装提示">✕︎</button><strong id="oc-install-tip-title">把旭日堂装到手机桌面</strong><p>在 Safari 底部点「分享」，再选择「添加到主屏幕」。</p></div></div><!-- 图片灯箱：点图看大图，可缩放、拖动与双指捏合 --><div id="oc-lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden><img id="oc-lightbox-img" src="" alt="" draggable="false"><div id="oc-lightbox-tools" role="group" aria-label="图片缩放"><button id="oc-zoom-out" type="button" aria-label="缩小图片">−</button><button id="oc-zoom-reset" type="button" aria-label="还原图片大小">100%</button><button id="oc-zoom-in" type="button" aria-label="放大图片">＋</button></div><button id="oc-lightbox-close" type="button" aria-label="关闭图片预览">✕︎</button></div><style>
       #oc-lightbox {
         position: fixed;
         inset: 0;
@@ -694,4 +694,17 @@
           }
         });
       })();
-    </script></body></html>
+    </script><script>(function(){const base = "/XURITANG_ocblog/";
+
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            var hadController = !!navigator.serviceWorker.controller;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              if (hadController) window.location.reload();
+            });
+            navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' })
+              .then(function (registration) { return registration.update(); })
+              .catch(function () {});
+          });
+        }
+      })();</script></body></html>
