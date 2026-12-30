@@ -37,7 +37,1196 @@
   })();
 </script><div class="content"><h1>白黎</h1><!-- 信息列表 --><ul class="char-info"><li><span>身份</span>前安溪警局刑警</li><li><span>出生年</span>1985年</li><li><span>性别</span>男</li><li><span>生日</span>4月11日</li><li><span>身高</span>178cm</li><li><span>相关文章</span>《云之衣》</li></ul><p class="char-role">前安溪警局刑警，已故。</p><!-- 背景介绍 --><div class="character-content"><p>*其实是腹黑，罗维云和纪南风吵架时会在旁边笑着拱火
 *气力不大但格斗技巧很强，完全偏离长相和性格</p>
-</div></div></div></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 安装到手机桌面（Chromium 自动出现，iPhone 显示 Safari 操作提示） --><button id="oc-install-btn" type="button" hidden aria-label="安装旭日堂到手机桌面"><span aria-hidden="true">↓</span><span>安装到桌面</span></button><div id="oc-install-tip" role="dialog" aria-modal="true" aria-labelledby="oc-install-tip-title" hidden><div id="oc-install-tip-card"><button id="oc-install-tip-close" type="button" aria-label="关闭安装提示">✕︎</button><strong id="oc-install-tip-title">把旭日堂装到手机桌面</strong><p>在 Safari 底部点「分享」，再选择「添加到主屏幕」。</p></div></div><!-- 图片灯箱：点图看大图，可缩放、拖动与双指捏合 --><div id="oc-lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden><img id="oc-lightbox-img" src="" alt="" draggable="false"><div id="oc-lightbox-tools" role="group" aria-label="图片缩放"><button id="oc-zoom-out" type="button" aria-label="缩小图片">−</button><button id="oc-zoom-reset" type="button" aria-label="还原图片大小">100%</button><button id="oc-zoom-in" type="button" aria-label="放大图片">＋</button></div><button id="oc-lightbox-close" type="button" aria-label="关闭图片预览">✕︎</button></div><style>
+</div></div></div><button id="oc-edit-btn" type="button" data-path="src/content/characters/bai-li.md" title="编辑此页内容，或管理分组与卡片">✎︎</button><div id="oc-edit-overlay" hidden><div id="oc-edit-panel"><div id="oc-edit-bar"><span id="oc-edit-path"></span><span style="flex:1"></span><button id="oc-nav-open" type="button" title="管理左侧导览的分组和卡片">分组管理</button><button id="oc-edit-save" type="button">保存</button><button id="oc-edit-cancel" type="button">关闭</button></div><textarea id="oc-edit-area" spellcheck="false"></textarea><div id="oc-edit-hint">提示：可直接把图片拖进文本框，自动上传并插入；Ctrl+S 保存</div></div></div><!-- 卡片文字专用弹窗 --><div id="oc-name-overlay" hidden><div id="oc-name-panel"><div id="oc-name-bar"><span>修改卡片文字</span><span style="flex:1"></span><button id="oc-name-save" type="button">保存</button><button id="oc-name-cancel" type="button">取消</button></div><div class="oc-field-label">名字</div><input id="oc-name-input" type="text" placeholder="卡片名字"><div class="oc-field-label" id="oc-sub-label" hidden>副标题</div><input id="oc-sub-input" type="text" placeholder="副标题" hidden><div id="oc-name-hint">只改卡片上显示的文字，点进去的正文不受影响；回车保存</div></div></div><!-- 页面静态文字快捷编辑 --><div id="oc-text-overlay" hidden><div id="oc-text-panel"><div id="oc-text-bar"><span>修改文字</span><span style="flex:1"></span><button id="oc-text-save" type="button">保存</button><button id="oc-text-cancel" type="button">取消</button></div><input id="oc-text-input" type="text" placeholder="文字"><div id="oc-text-hint">回车保存，Esc 取消</div></div></div><style>
+  #oc-edit-btn { position: fixed; right: 22px; bottom: 22px; z-index: 99990; width: 46px; height: 46px; border-radius: 50%; border: none; background: #b98a5e; color: #fff; font-size: 19px; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,.35); }
+  #oc-edit-btn:hover { transform: scale(1.06); }
+  #oc-edit-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  #oc-edit-overlay[hidden] { display: none; }
+  #oc-edit-panel { width: 100%; max-width: 880px; height: 86vh; background: #fff; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+  #oc-edit-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #eee; }
+  #oc-edit-path { min-width: 0; overflow: hidden; font-size: 12px; color: #999; font-family: ui-monospace, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+  #oc-edit-save, #oc-edit-cancel { padding: 6px 16px; border-radius: 6px; border: 1px solid #ddd; cursor: pointer; background: #fff; font-size: 14px; }
+  #oc-edit-save { background: #b98a5e; color: #fff; border-color: #b98a5e; }
+  #oc-nav-open { flex: none; padding: 6px 13px; border: 1px solid rgba(169, 116, 72, .38); border-radius: 6px; background: #fbf5ed; color: #875a36; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .03em; white-space: nowrap; cursor: pointer; }
+  #oc-nav-open:hover { border-color: #b98a5e; background: #f4e8d9; }
+  #oc-edit-save, #oc-edit-cancel { flex: none; }
+  #oc-edit-area { flex: 1; border: none; outline: none; resize: none; padding: 16px; font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 14px; line-height: 1.6; white-space: pre; overflow: auto; }
+  #oc-edit-hint { padding: 8px 14px; font-size: 12px; color: #999; border-top: 1px solid #eee; }
+  /* 卡片上的小铅笔 */
+  .char-card, .card, .section-entry, .birthday-card { position: relative; }
+  .card-edit-btn { position: absolute; top: 5px; right: 5px; z-index: 5; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: #b98a5e; color: #fff; font-size: 12px; cursor: pointer; opacity: .8; }
+  .card-edit-btn:hover { opacity: 1; }
+  /* 卡片文字弹窗 */
+  #oc-name-overlay { position: fixed; inset: 0; z-index: 99998; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  #oc-name-overlay[hidden] { display: none; }
+  #oc-name-panel { width: 100%; max-width: 440px; background: #fff; border-radius: 10px; padding: 18px; }
+  #oc-name-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 15px; font-weight: 600; }
+  #oc-name-save, #oc-name-cancel { padding: 6px 16px; border-radius: 6px; border: 1px solid #ddd; cursor: pointer; background: #fff; font-size: 14px; }
+  #oc-name-save { background: #b98a5e; color: #fff; border-color: #b98a5e; }
+  .oc-field-label { font-size: 13px; color: #666; margin: 10px 0 4px; }
+  #oc-name-input, #oc-sub-input { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px; outline: none; box-sizing: border-box; }
+  #oc-name-input:focus, #oc-sub-input:focus { border-color: #b98a5e; }
+  #oc-name-hint { margin-top: 10px; font-size: 12px; color: #999; }
+  /* 页面文字快捷编辑 */
+  #oc-text-overlay { position: fixed; inset: 0; z-index: 99998; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  #oc-text-overlay[hidden] { display: none; }
+  #oc-text-panel { width: 100%; max-width: 440px; background: #fff; border-radius: 10px; padding: 18px; }
+  #oc-text-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 15px; font-weight: 600; }
+  #oc-text-save, #oc-text-cancel { padding: 6px 16px; border-radius: 6px; border: 1px solid #ddd; cursor: pointer; background: #fff; font-size: 14px; }
+  #oc-text-save { background: #b98a5e; color: #fff; border-color: #b98a5e; }
+  #oc-text-input { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid #ddd; border-radius: 6px; outline: none; box-sizing: border-box; }
+  #oc-text-input:focus { border-color: #b98a5e; }
+  #oc-text-hint { margin-top: 10px; font-size: 12px; color: #999; }
+  /* 可编辑文字 hover 高亮（仅开发模式可见，因 Editor 只在 DEV 渲染） */
+  [data-edit] { cursor: text; }
+  [data-edit]:hover { outline: 2px dashed #b98a5e; outline-offset: 3px; border-radius: 3px; }
+</style><script>
+(function () {
+  var overlay = document.getElementById('oc-edit-overlay');
+  var area = document.getElementById('oc-edit-area');
+  var saveBtn = document.getElementById('oc-edit-save');
+  var cancelBtn = document.getElementById('oc-edit-cancel');
+  var pathLabel = document.getElementById('oc-edit-path');
+  if (!overlay || !area) return;
+  var currentPath = '';
+
+  // 卡片文字弹窗
+  var nameOverlay = document.getElementById('oc-name-overlay');
+  var nameInput = document.getElementById('oc-name-input');
+  var subInput = document.getElementById('oc-sub-input');
+  var subLabel = document.getElementById('oc-sub-label');
+  var nameSave = document.getElementById('oc-name-save');
+  var nameCancel = document.getElementById('oc-name-cancel');
+  var namePath = '';
+  var nameField = 'cardName';
+  var subField = '';
+
+  function read(path) {
+    return fetch('/api/content', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ path: path, read: true })
+    }).then(function (r) { if (!r.ok) throw new Error('读取 ' + r.status); return r.text(); });
+  }
+  function save() {
+    fetch('/api/content', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ path: currentPath, content: area.value })
+    }).then(function (r) { if (!r.ok) throw new Error('保存 ' + r.status); overlay.hidden = true; })
+      .catch(function (e) { alert('保存失败：' + e.message); });
+  }
+  function open(path) {
+    currentPath = path;
+    read(path).then(function (t) {
+      area.value = t;
+      pathLabel.textContent = path;
+      overlay.hidden = false;
+      area.focus();
+    }).catch(function (e) { alert(e.message); });
+  }
+
+  window.__ocEdit = open;
+
+  var btn = document.getElementById('oc-edit-btn');
+  if (btn) btn.addEventListener('click', function () { open(btn.getAttribute('data-path') || ''); });
+  saveBtn.addEventListener('click', save);
+  cancelBtn.addEventListener('click', function () { overlay.hidden = true; });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+      if (!overlay.hidden) { e.preventDefault(); save(); }
+    }
+  });
+
+  // 卡片文字编辑
+  function openName(path, field, subfield, sublabel, currentName, currentSub) {
+    namePath = path;
+    nameField = field;
+    subField = subfield || '';
+    nameInput.value = currentName || '';
+    if (subField) {
+      subLabel.textContent = sublabel || '副标题';
+      subInput.value = currentSub || '';
+      subLabel.hidden = false;
+      subInput.hidden = false;
+    } else {
+      subInput.value = '';
+      subLabel.hidden = true;
+      subInput.hidden = true;
+    }
+    nameOverlay.hidden = false;
+    nameInput.focus();
+    nameInput.select();
+  }
+  function saveName() {
+    var jobs = [{ path: namePath, field: nameField, value: nameInput.value }];
+    if (subField) jobs.push({ path: namePath, field: subField, value: subInput.value });
+    Promise.all(jobs.map(function (j) {
+      return fetch('/api/field', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(j)
+      }).then(function (r) { if (!r.ok) throw new Error('保存 ' + r.status); });
+    })).then(function () { nameOverlay.hidden = true; })
+      .catch(function (e) { alert('保存失败：' + e.message); });
+  }
+  nameSave.addEventListener('click', saveName);
+  nameCancel.addEventListener('click', function () { nameOverlay.hidden = true; });
+  nameInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); saveName(); }
+    if (e.key === 'Escape') { nameOverlay.hidden = true; }
+  });
+  subInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); saveName(); }
+    if (e.key === 'Escape') { nameOverlay.hidden = true; }
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target instanceof Element ? e.target.closest('.card-edit-btn') : null;
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var path = el.getAttribute('data-path') || '';
+    var field = el.getAttribute('data-field') || 'cardName';
+    var subfield = el.getAttribute('data-subfield') || '';
+    var sublabel = el.getAttribute('data-sublabel') || '';
+    var card = el.closest('.char-card, .card, .section-entry, .birthday-card');
+    var currentName = '';
+    var currentSub = '';
+    if (card) {
+      var h3 = card.querySelector('h3');
+      if (h3) {
+        currentName = h3.textContent.trim();
+        var p = card.querySelector('p');
+        if (p) currentSub = p.textContent.trim();
+      } else {
+        var clone = card.cloneNode(true);
+        var eb = clone.querySelector('.card-edit-btn');
+        if (eb) eb.parentNode.removeChild(eb);
+        var diamond = clone.querySelector('.diamond');
+        if (diamond) diamond.parentNode.removeChild(diamond);
+        currentName = clone.textContent.trim();
+      }
+    }
+    openName(path, field, subfield, sublabel, currentName, currentSub);
+  });
+
+  // 页面静态文字快捷编辑：点 data-edit 元素弹小窗改文字
+  var textOverlay = document.getElementById('oc-text-overlay');
+  var textInput = document.getElementById('oc-text-input');
+  var textId = '';
+  function openText(id, current) {
+    textId = id;
+    textInput.value = current;
+    textOverlay.hidden = false;
+    textInput.focus();
+    textInput.select();
+  }
+  function saveText() {
+    var path = btn.getAttribute('data-path') || '';
+    fetch('/api/text', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ path: path, id: textId, value: textInput.value })
+    }).then(function (r) { if (!r.ok) throw new Error('保存 ' + r.status); textOverlay.hidden = true; })
+      .catch(function (e) { alert('保存失败：' + e.message); });
+  }
+  var textSave = document.getElementById('oc-text-save');
+  var textCancel = document.getElementById('oc-text-cancel');
+  if (textSave) textSave.addEventListener('click', saveText);
+  if (textCancel) textCancel.addEventListener('click', function () { textOverlay.hidden = true; });
+  if (textInput) textInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); saveText(); }
+    if (e.key === 'Escape') { textOverlay.hidden = true; }
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target instanceof Element ? e.target.closest('[data-edit]') : null;
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openText(el.getAttribute('data-edit') || '', el.textContent.trim());
+  });
+
+  area.addEventListener('dragover', function (e) { e.preventDefault(); });
+  area.addEventListener('drop', function (e) {
+    e.preventDefault();
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (!files || !files.length) return;
+    Array.prototype.forEach.call(files, function (file) {
+      if (!/^image\//.test(file.type)) return;
+      var fd = new FormData();
+      fd.append('file', file);
+      fetch('/api/upload', { method: 'POST', body: fd })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var start = area.selectionStart, end = area.selectionEnd;
+          area.setRangeText('\n![图片](' + d.url + ')\n', start, end, 'end');
+          area.focus();
+        })
+        .catch(function (e) { alert('图片上传失败：' + e.message); });
+    });
+  });
+})();
+</script><div id="oc-nav-overlay" data-world-id="world-5" hidden><div id="oc-nav-panel" role="dialog" aria-modal="true" aria-labelledby="oc-nav-title"><div id="oc-nav-head"><div><span class="oc-nav-kicker">栏目编排</span><h2 id="oc-nav-title">分组与卡片</h2><p id="oc-nav-subtitle">正在读取这个世界观的栏目…</p></div><button id="oc-nav-close" type="button">完成</button></div><div id="oc-nav-status" role="status" aria-live="polite" hidden></div><div id="oc-nav-body"><div id="oc-nav-loading">正在读取分组…</div><div id="oc-nav-groups" hidden></div><div id="oc-nav-bottom" hidden><button id="oc-nav-add-group" type="button"><span aria-hidden="true">＋</span> 新建分组</button><div id="oc-nav-new-group-form" hidden><input id="oc-nav-new-group-input" type="text" maxlength="40" placeholder="输入分组名称" autocomplete="off" aria-label="新分组名称"><button id="oc-nav-new-group-create" class="oc-nav-primary" type="button">创建分组</button><button id="oc-nav-new-group-cancel" type="button">取消</button></div></div></div><div id="oc-nav-foot"><span>退出后会自动刷新侧栏预览</span><span>改动保存在本地</span></div></div></div><style>
+  #oc-nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(22, 17, 14, 0.58);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    color: #352c26;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Georgia", serif;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  #oc-nav-overlay[hidden],
+  #oc-nav-overlay [hidden] {
+    display: none !important;
+  }
+
+  #oc-nav-overlay *,
+  #oc-nav-overlay *::before,
+  #oc-nav-overlay *::after {
+    box-sizing: border-box;
+  }
+
+  #oc-nav-overlay button,
+  #oc-nav-overlay input,
+  #oc-nav-overlay select {
+    font: inherit;
+  }
+
+  #oc-nav-overlay button {
+    touch-action: manipulation;
+  }
+
+  #oc-nav-overlay button:focus-visible,
+  #oc-nav-overlay input:focus-visible,
+  #oc-nav-overlay select:focus-visible {
+    outline: 2px solid #a97448;
+    outline-offset: 2px;
+  }
+
+  #oc-nav-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(760px, 100%);
+    height: min(86vh, 820px);
+    max-height: calc(100dvh - 32px);
+    overflow: hidden;
+    border: 1px solid rgba(83, 60, 43, 0.16);
+    border-radius: 12px;
+    background: #fffefb;
+    box-shadow: 0 24px 70px rgba(19, 13, 9, 0.34);
+  }
+
+  #oc-nav-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px 17px;
+    border-bottom: 1px solid rgba(83, 60, 43, 0.12);
+    background: #fffefb;
+  }
+
+  .oc-nav-kicker {
+    display: block;
+    margin-bottom: 3px;
+    color: #9a6b43;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.18em;
+  }
+
+  #oc-nav-head h2 {
+    margin: 0;
+    color: #30261f;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+  }
+
+  #oc-nav-subtitle {
+    margin: 3px 0 0;
+    color: #8a7b70;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  #oc-nav-close {
+    flex: none;
+    min-width: 68px;
+    height: 36px;
+    margin-top: 3px;
+    padding: 0 17px;
+    border: 1px solid #a97448;
+    border-radius: 7px;
+    background: #a97448;
+    color: #fffaf2;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+  }
+
+  #oc-nav-close:hover {
+    background: #96633b;
+  }
+
+  #oc-nav-status {
+    margin: 12px 24px 0;
+    padding: 8px 12px;
+    border: 1px solid rgba(83, 60, 43, 0.14);
+    border-radius: 7px;
+    background: #f8f3ec;
+    color: #66574c;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  #oc-nav-status[data-state="success"] {
+    border-color: rgba(68, 128, 92, 0.24);
+    background: #f0f7f1;
+    color: #326348;
+  }
+
+  #oc-nav-status[data-state="error"] {
+    border-color: rgba(168, 76, 64, 0.28);
+    background: #fcf1ef;
+    color: #924437;
+  }
+
+  #oc-nav-body {
+    flex: 1;
+    min-height: 0;
+    padding: 16px 24px 22px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #f5f2ed;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(117, 91, 70, 0.3) transparent;
+  }
+
+  #oc-nav-loading {
+    padding: 54px 16px;
+    color: #8a7b70;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  #oc-nav-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .oc-nav-group {
+    overflow: hidden;
+    border: 1px solid rgba(83, 60, 43, 0.15);
+    border-radius: 8px;
+    background: #fffefb;
+    box-shadow: 0 1px 2px rgba(45, 31, 21, 0.03);
+  }
+
+  .oc-nav-group-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px 9px 10px;
+    border-bottom: 1px solid rgba(83, 60, 43, 0.1);
+    background: #fbf7f1;
+  }
+
+  .oc-nav-group-name {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #3a2d25;
+    font-size: 1rem !important;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .oc-nav-group-name:hover {
+    border-color: rgba(83, 60, 43, 0.14);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .oc-nav-group-name:focus {
+    border-color: #bf8a5d;
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(169, 116, 72, 0.1);
+  }
+
+  .oc-nav-rename {
+    flex: none;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid rgba(169, 116, 72, 0.32);
+    border-radius: 6px;
+    background: #fffdf9;
+    color: #8e603b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+  }
+
+  .oc-nav-rename:hover:not(:disabled) {
+    border-color: #a97448;
+    background: #f8eee3;
+  }
+
+  .oc-nav-rename:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  .oc-nav-count {
+    flex: none;
+    min-width: 42px;
+    color: #97877b;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .oc-nav-delete {
+    flex: none;
+    height: 28px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #a06255;
+    font-size: 0.76rem;
+    cursor: pointer;
+  }
+
+  .oc-nav-delete:hover {
+    background: #fbefec;
+    color: #874438;
+  }
+
+  .oc-nav-cards {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .oc-nav-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 45px;
+    padding: 7px 12px 7px 14px;
+  }
+
+  .oc-nav-card + .oc-nav-card {
+    border-top: 1px solid rgba(83, 60, 43, 0.075);
+  }
+
+  .oc-nav-card-title {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    min-width: 0;
+    color: #40342c;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .oc-nav-card-title > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .oc-nav-card-index {
+    flex: none;
+    color: #b2a397;
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .oc-nav-move {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 6px;
+    color: #908176;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .oc-nav-move select {
+    width: auto;
+    max-width: 142px;
+    height: 30px;
+    padding: 2px 25px 2px 9px;
+    border: 1px solid rgba(83, 60, 43, 0.16);
+    border-radius: 6px;
+    background-color: #fbf9f5;
+    color: #594b41;
+    font-size: 0.8rem !important;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .oc-nav-move select:hover {
+    border-color: rgba(169, 116, 72, 0.48);
+    background-color: #fff;
+  }
+
+  .oc-nav-empty {
+    padding: 14px 14px 8px;
+    color: #9b8c80;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .oc-nav-group-foot {
+    display: flex;
+    justify-content: flex-end;
+    padding: 7px 10px 8px;
+    border-top: 1px dashed rgba(83, 60, 43, 0.12);
+  }
+
+  .oc-nav-add-card {
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #93623d;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .oc-nav-add-card:hover {
+    background: #f8eee3;
+    color: #734828;
+  }
+
+  .oc-nav-inline-form {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 10px 10px;
+    border-top: 1px dashed rgba(83, 60, 43, 0.14);
+    background: #fcfaf6;
+  }
+
+  .oc-nav-inline-form input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    padding: 4px 10px;
+    border: 1px solid rgba(83, 60, 43, 0.2);
+    border-radius: 6px;
+    background: #fff;
+    color: #3a2d25;
+    font-size: 0.9rem !important;
+  }
+
+  .oc-nav-inline-form input::placeholder {
+    color: #a99b90;
+  }
+
+  .oc-nav-inline-form input:focus,
+  #oc-nav-new-group-form input:focus {
+    border-color: #bf8a5d;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(169, 116, 72, 0.1);
+  }
+
+  .oc-nav-primary,
+  .oc-nav-secondary {
+    flex: none;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .oc-nav-primary {
+    border: 1px solid #a97448;
+    background: #a97448;
+    color: #fffaf2;
+  }
+
+  .oc-nav-primary:hover:not(:disabled) {
+    background: #96633b;
+  }
+
+  .oc-nav-primary:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .oc-nav-secondary {
+    border: 1px solid rgba(83, 60, 43, 0.16);
+    background: #fff;
+    color: #716258;
+  }
+
+  .oc-nav-secondary:hover {
+    background: #f7f3ee;
+  }
+
+  #oc-nav-bottom {
+    margin-top: 14px;
+  }
+
+  #oc-nav-add-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 42px;
+    border: 1px dashed rgba(150, 99, 59, 0.42);
+    border-radius: 8px;
+    background: rgba(255, 253, 249, 0.55);
+    color: #8e603b;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  #oc-nav-add-group:hover {
+    border-color: #a97448;
+    background: #fffdf9;
+  }
+
+  #oc-nav-add-group span {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  #oc-nav-new-group-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+    border: 1px solid rgba(83, 60, 43, 0.15);
+    border-radius: 8px;
+    background: #fffefb;
+  }
+
+  #oc-nav-new-group-form input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 4px 10px;
+    border: 1px solid rgba(83, 60, 43, 0.2);
+    border-radius: 6px;
+    background: #fff;
+    color: #3a2d25;
+    font-size: 0.92rem !important;
+  }
+
+  #oc-nav-new-group-form input::placeholder {
+    color: #a99b90;
+  }
+
+  #oc-nav-new-group-form button {
+    height: 36px;
+  }
+
+  #oc-nav-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex: none;
+    padding: 10px 24px;
+    border-top: 1px solid rgba(83, 60, 43, 0.1);
+    background: #fffefb;
+    color: #97877b;
+    font-size: 0.74rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    #oc-nav-overlay {
+      padding: 10px;
+    }
+
+    #oc-nav-panel {
+      height: min(92dvh, 860px);
+      max-height: calc(100dvh - 20px);
+      border-radius: 10px;
+    }
+
+    #oc-nav-head {
+      padding: 16px 16px 13px;
+    }
+
+    #oc-nav-head h2 {
+      font-size: 1.2rem;
+    }
+
+    #oc-nav-status {
+      margin: 9px 16px 0;
+    }
+
+    #oc-nav-body {
+      padding: 12px 14px 18px;
+    }
+
+    .oc-nav-group-head {
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px;
+    }
+
+    .oc-nav-group-name {
+      flex-basis: calc(100% - 60px);
+    }
+
+    .oc-nav-count {
+      order: 5;
+      flex: 1;
+      padding-left: 7px;
+      text-align: left;
+    }
+
+    .oc-nav-card {
+      flex-wrap: wrap;
+      gap: 3px 10px;
+      padding: 8px 12px 9px;
+    }
+
+    .oc-nav-card-title {
+      flex: 1 1 100%;
+    }
+
+    .oc-nav-move {
+      flex: 1;
+    }
+
+    .oc-nav-move select {
+      flex: 1;
+      max-width: none;
+    }
+
+    .oc-nav-inline-form {
+      flex-wrap: wrap;
+    }
+
+    .oc-nav-inline-form input {
+      flex-basis: 100%;
+    }
+
+    .oc-nav-inline-form .oc-nav-primary {
+      flex: 1;
+    }
+
+    #oc-nav-new-group-form {
+      flex-wrap: wrap;
+    }
+
+    #oc-nav-new-group-form input {
+      flex-basis: 100%;
+    }
+
+    #oc-nav-new-group-form .oc-nav-primary {
+      flex: 1;
+    }
+
+    #oc-nav-foot {
+      padding: 9px 16px;
+    }
+
+    #oc-nav-foot span:last-child {
+      display: none;
+    }
+  }
+</style><script>
+  (function () {
+    var overlay = document.getElementById('oc-nav-overlay');
+    if (!overlay) return;
+    var worldId = overlay.getAttribute('data-world-id') || '';
+    var openTrigger = document.getElementById('oc-nav-open');
+    var rawOverlay = document.getElementById('oc-edit-overlay');
+    var closeBtn = document.getElementById('oc-nav-close');
+    var statusEl = document.getElementById('oc-nav-status');
+    var subtitle = document.getElementById('oc-nav-subtitle');
+    var loadingEl = document.getElementById('oc-nav-loading');
+    var groupsEl = document.getElementById('oc-nav-groups');
+    var bottomEl = document.getElementById('oc-nav-bottom');
+    var addGroupBtn = document.getElementById('oc-nav-add-group');
+    var newGroupForm = document.getElementById('oc-nav-new-group-form');
+    var newGroupInput = document.getElementById('oc-nav-new-group-input');
+    var newGroupCreate = document.getElementById('oc-nav-new-group-create');
+    var newGroupCancel = document.getElementById('oc-nav-new-group-cancel');
+    if (!closeBtn || !groupsEl || !addGroupBtn || !newGroupForm || !newGroupInput) return;
+
+    var state = {
+      model: null,
+      busy: false,
+      dirty: false,
+      addingTo: '',
+      creatingGroup: false,
+      focus: '',
+      returnToRaw: false
+    };
+    var statusTimer = null;
+    var resumeNotice = '';
+
+    // 新增卡片会让 Astro 自动刷新页面；刷新后回到分组面板，避免编辑流程被中断
+    try {
+      var resume = JSON.parse(sessionStorage.getItem('oc-nav-resume') || 'null');
+      if (resume && resume.worldId === worldId && Date.now() - resume.at < 15000) {
+        resumeNotice = resume.message || '新卡片已添加';
+        state.dirty = true;
+      }
+      sessionStorage.removeItem('oc-nav-resume');
+    } catch (_) {}
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
+    }
+
+    function showStatus(message, type, autoHide) {
+      if (statusTimer) clearTimeout(statusTimer);
+      if (!message) {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+        return;
+      }
+      statusEl.hidden = false;
+      statusEl.textContent = message;
+      statusEl.setAttribute('data-state', type || 'info');
+      if (autoHide) statusTimer = setTimeout(function () { showStatus('', ''); }, autoHide);
+    }
+
+    function setCreatingGroup(open) {
+      state.creatingGroup = open;
+      if (newGroupForm) newGroupForm.hidden = !open;
+      addGroupBtn.hidden = open;
+      if (open) {
+        newGroupInput.value = '';
+        newGroupCreate.disabled = true;
+        newGroupInput.focus();
+      }
+    }
+
+    function groupHtml(group, groupIndex, model) {
+      var cards = group.cards.map(function (card, cardIndex) {
+        var options = model.groups.map(function (item) {
+          return '<option value="' + escapeHtml(item.id) + '"' + (item.id === group.id ? ' selected' : '') + '>' + escapeHtml(item.name) + '</option>';
+        }).join('');
+        return (
+          '<div class="oc-nav-card">' +
+            '<div class="oc-nav-card-title">' +
+              '<span class="oc-nav-card-index">' + String(cardIndex + 1).padStart(2, '0') + '</span>' +
+              '<span title="' + escapeHtml(card.title) + '">' + escapeHtml(card.shortTitle) + '</span>' +
+            '</div>' +
+            '<label class="oc-nav-move"><span>移至</span>' +
+              '<select data-oc-nav-action="move" data-section-id="' + escapeHtml(card.id) + '" aria-label="把 ' + escapeHtml(card.shortTitle) + ' 移到其他分组">' + options + '</select>' +
+            '</label>' +
+          '</div>'
+        );
+      }).join('');
+
+      var adding = state.addingTo === group.id;
+      var foot = adding
+        ? '<div class="oc-nav-inline-form">' +
+            '<input class="oc-nav-card-input" type="text" maxlength="80" placeholder="卡片名称，如：新篇章：故事简介" autocomplete="off" aria-label="新卡片名称" />' +
+            '<button class="oc-nav-primary" type="button" data-oc-nav-action="create-card" data-group-id="' + escapeHtml(group.id) + '">添加</button>' +
+            '<button class="oc-nav-secondary" type="button" data-oc-nav-action="cancel-card">取消</button>' +
+          '</div>'
+        : '<div class="oc-nav-group-foot">' +
+            '<button class="oc-nav-add-card" type="button" data-oc-nav-action="open-card" data-group-id="' + escapeHtml(group.id) + '">＋ 添加卡片</button>' +
+          '</div>';
+
+      return (
+        '<section class="oc-nav-group" data-group-id="' + escapeHtml(group.id) + '">' +
+          '<div class="oc-nav-group-head">' +
+            '<input class="oc-nav-group-name" type="text" maxlength="40" value="' + escapeHtml(group.name) + '" data-original="' + escapeHtml(group.name) + '" autocomplete="off" aria-label="第 ' + (groupIndex + 1) + ' 个分组的名称" />' +
+            '<button class="oc-nav-rename" type="button" data-oc-nav-action="rename" disabled>保存</button>' +
+            '<span class="oc-nav-count">' + group.cards.length + ' 张卡片</span>' +
+            (group.cards.length === 0 ? '<button class="oc-nav-delete" type="button" data-oc-nav-action="delete-group" title="删除这个空分组">删除</button>' : '') +
+          '</div>' +
+          '<div class="oc-nav-cards">' + (cards || '<div class="oc-nav-empty">这个分组还是空的，可以添加一张新卡片。</div>') + '</div>' +
+          foot +
+        '</section>'
+      );
+    }
+
+    function render() {
+      var model = state.model;
+      if (!model) return;
+      var total = model.groups.reduce(function (sum, group) { return sum + group.cards.length; }, 0);
+      subtitle.textContent = model.world.title + ' · ' + model.groups.length + ' 个分组 · ' + total + ' 张卡片';
+      loadingEl.hidden = true;
+      groupsEl.hidden = false;
+      bottomEl.hidden = false;
+      groupsEl.innerHTML = model.groups.map(function (group, index) {
+        return groupHtml(group, index, model);
+      }).join('');
+
+      if (state.focus === 'new-card') {
+        var cardInput = groupsEl.querySelector('.oc-nav-card-input');
+        if (cardInput) cardInput.focus();
+      } else if (state.focus === 'new-group') {
+        newGroupInput.focus();
+      }
+      state.focus = '';
+    }
+
+    function request(url, options) {
+      return fetch(url, options).then(function (response) {
+        return response.json().catch(function () {
+          return { ok: false, message: '本地编辑器返回了无法读取的内容' };
+        }).then(function (data) {
+          if (!response.ok || !data.ok) throw new Error(data.message || ('操作失败（' + response.status + '）'));
+          return data;
+        });
+      });
+    }
+
+    function load() {
+      state.model = null;
+      state.addingTo = '';
+      state.focus = '';
+      setCreatingGroup(false);
+      groupsEl.hidden = true;
+      bottomEl.hidden = true;
+      loadingEl.hidden = false;
+      loadingEl.textContent = '正在读取分组…';
+      showStatus('', '');
+      request('/api/navigation?world=' + encodeURIComponent(worldId)).then(function (data) {
+        state.model = data.model;
+        render();
+        if (resumeNotice) {
+          showStatus(resumeNotice, 'success', 3200);
+          resumeNotice = '';
+        }
+      }).catch(function (error) {
+        loadingEl.hidden = false;
+        loadingEl.textContent = '读取失败：' + error.message;
+      });
+    }
+
+    function openManager() {
+      state.returnToRaw = !!(rawOverlay && !rawOverlay.hidden);
+      if (rawOverlay) rawOverlay.hidden = true;
+      overlay.hidden = false;
+      document.documentElement.classList.add('oc-nav-open');
+      load();
+      closeBtn.focus();
+    }
+
+    function closeManager() {
+      overlay.hidden = true;
+      document.documentElement.classList.remove('oc-nav-open');
+      try { sessionStorage.removeItem('oc-nav-resume'); } catch (_) {}
+      if (state.dirty) {
+        window.location.reload();
+      } else if (state.returnToRaw && rawOverlay) {
+        rawOverlay.hidden = false;
+      }
+    }
+
+    function send(payload, okMessage, nextFocus) {
+      if (state.busy) return;
+      state.busy = true;
+      overlay.setAttribute('aria-busy', 'true');
+      showStatus('正在保存…', 'pending');
+      payload.world = worldId;
+      if (payload.action === 'add-card') {
+        try {
+          sessionStorage.setItem('oc-nav-resume', JSON.stringify({
+            worldId: worldId,
+            at: Date.now(),
+            message: okMessage
+          }));
+        } catch (_) {}
+      }
+      request('/api/navigation', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (data) {
+        state.model = data.model;
+        state.dirty = true;
+        state.focus = nextFocus || '';
+        if (payload.action === 'add-group') {
+          newGroupInput.value = '';
+          newGroupCreate.disabled = true;
+        }
+        render();
+        showStatus(okMessage, 'success', 2600);
+      }).catch(function (error) {
+        showStatus(error.message, 'error');
+      }).finally(function () {
+        state.busy = false;
+        overlay.removeAttribute('aria-busy');
+      });
+    }
+
+    function saveRename(input) {
+      var name = input.value.replace(/\s+/g, ' ').trim();
+      if (!name) {
+        showStatus('分组名称不能为空', 'error');
+        input.focus();
+        return;
+      }
+      if (name === input.getAttribute('data-original')) return;
+      var group = input.closest('.oc-nav-group');
+      if (!group) return;
+      send({ action: 'rename-group', groupId: group.getAttribute('data-group-id'), name: name }, '分组名称已更新');
+    }
+
+    function createCard(groupId, input) {
+      var title = input.value.replace(/\s+/g, ' ').trim();
+      if (!title) {
+        showStatus('请先填写卡片名称', 'error');
+        input.focus();
+        return;
+      }
+      state.addingTo = groupId;
+      send({ action: 'add-card', groupId: groupId, title: title }, '新卡片已添加，关闭面板后可以点开它继续写正文', 'new-card');
+    }
+
+    function createGroup() {
+      var name = newGroupInput.value.replace(/\s+/g, ' ').trim();
+      if (!name) {
+        showStatus('请先填写分组名称', 'error');
+        newGroupInput.focus();
+        return;
+      }
+      state.creatingGroup = true;
+      send({ action: 'add-group', name: name }, '新分组已创建，可以往里面添加卡片了', 'new-group');
+    }
+
+    if (openTrigger) openTrigger.addEventListener('click', openManager);
+    closeBtn.addEventListener('click', closeManager);
+    overlay.addEventListener('mousedown', function (event) {
+      if (event.target === overlay) closeManager();
+    });
+
+    addGroupBtn.addEventListener('click', function () { setCreatingGroup(true); });
+    newGroupCancel.addEventListener('click', function () { setCreatingGroup(false); });
+    newGroupCreate.addEventListener('click', createGroup);
+    newGroupInput.addEventListener('input', function () {
+      newGroupCreate.disabled = !newGroupInput.value.trim();
+    });
+    newGroupInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (newGroupInput.value.trim()) createGroup();
+      }
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setCreatingGroup(false);
+      }
+    });
+
+    groupsEl.addEventListener('input', function (event) {
+      var target = event.target;
+      if (!(target instanceof HTMLInputElement) || !target.classList.contains('oc-nav-group-name')) return;
+      var button = target.closest('.oc-nav-group').querySelector('.oc-nav-rename');
+      button.disabled = !target.value.trim() || target.value.replace(/\s+/g, ' ').trim() === target.getAttribute('data-original');
+    });
+
+    groupsEl.addEventListener('keydown', function (event) {
+      var target = event.target;
+      if (!(target instanceof HTMLInputElement)) return;
+      if (target.classList.contains('oc-nav-group-name')) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          saveRename(target);
+        } else if (event.key === 'Escape') {
+          event.stopPropagation();
+          target.value = target.getAttribute('data-original') || '';
+          target.closest('.oc-nav-group').querySelector('.oc-nav-rename').disabled = true;
+          target.blur();
+        }
+      } else if (target.classList.contains('oc-nav-card-input') && event.key === 'Enter') {
+        event.preventDefault();
+        var form = target.closest('.oc-nav-inline-form');
+        var createButton = form && form.querySelector('[data-oc-nav-action="create-card"]');
+        if (createButton) createCard(createButton.getAttribute('data-group-id'), target);
+      } else if (target.classList.contains('oc-nav-card-input') && event.key === 'Escape') {
+        event.stopPropagation();
+        state.addingTo = '';
+        render();
+      }
+    });
+
+    groupsEl.addEventListener('click', function (event) {
+      var button = event.target instanceof Element ? event.target.closest('[data-oc-nav-action]') : null;
+      if (!button) return;
+      var action = button.getAttribute('data-oc-nav-action');
+      var group = button.closest('.oc-nav-group');
+      var groupId = group ? group.getAttribute('data-group-id') : '';
+      if (action === 'rename') {
+        saveRename(group.querySelector('.oc-nav-group-name'));
+      } else if (action === 'open-card') {
+        state.addingTo = groupId;
+        state.focus = 'new-card';
+        render();
+      } else if (action === 'cancel-card') {
+        state.addingTo = '';
+        render();
+      } else if (action === 'create-card') {
+        createCard(button.getAttribute('data-group-id'), group.querySelector('.oc-nav-card-input'));
+      } else if (action === 'delete-group') {
+        state.addingTo = '';
+        send({ action: 'delete-group', groupId: groupId }, '空分组已删除');
+      }
+    });
+
+    groupsEl.addEventListener('change', function (event) {
+      var target = event.target;
+      if (!(target instanceof HTMLSelectElement) || target.getAttribute('data-oc-nav-action') !== 'move') return;
+      var targetGroup = state.model && state.model.groups.find(function (group) { return group.id === target.value; });
+      send({
+        action: 'move-card',
+        sectionId: target.getAttribute('data-section-id'),
+        groupId: target.value
+      }, '已移到「' + (targetGroup ? targetGroup.name : '新分组') + '」');
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!overlay.hidden && event.key === 'Escape') closeManager();
+    });
+
+    if (resumeNotice) openManager();
+  })();
+</script></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 安装到手机桌面（Chromium 自动出现，iPhone 显示 Safari 操作提示） --><button id="oc-install-btn" type="button" hidden aria-label="安装旭日堂到手机桌面"><span aria-hidden="true">↓</span><span>安装到桌面</span></button><div id="oc-install-tip" role="dialog" aria-modal="true" aria-labelledby="oc-install-tip-title" hidden><div id="oc-install-tip-card"><button id="oc-install-tip-close" type="button" aria-label="关闭安装提示">✕︎</button><strong id="oc-install-tip-title">把旭日堂装到手机桌面</strong><p>在 Safari 底部点「分享」，再选择「添加到主屏幕」。</p></div></div><button id="oc-deploy-btn" type="button" aria-label="一键部署到 GitHub"><span aria-hidden="true">⇧</span><span id="oc-deploy-btn-label">一键部署</span></button><div id="oc-deploy-message" role="status" aria-live="polite" hidden></div><!-- 图片灯箱：点图看大图，可缩放、拖动与双指捏合 --><div id="oc-lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden><img id="oc-lightbox-img" src="" alt="" draggable="false"><div id="oc-lightbox-tools" role="group" aria-label="图片缩放"><button id="oc-zoom-out" type="button" aria-label="缩小图片">−</button><button id="oc-zoom-reset" type="button" aria-label="还原图片大小">100%</button><button id="oc-zoom-in" type="button" aria-label="放大图片">＋</button></div><button id="oc-lightbox-close" type="button" aria-label="关闭图片预览">✕︎</button></div><style>
       #oc-lightbox {
         position: fixed;
         inset: 0;
@@ -729,17 +1918,4 @@
           }
         });
       })();
-    </script><script>(function(){const base = "/XURITANG_ocblog/";
-
-        if ('serviceWorker' in navigator) {
-          window.addEventListener('load', function () {
-            var hadController = !!navigator.serviceWorker.controller;
-            navigator.serviceWorker.addEventListener('controllerchange', function () {
-              if (hadController) window.location.reload();
-            });
-            navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' })
-              .then(function (registration) { return registration.update(); })
-              .catch(function () {});
-          });
-        }
-      })();</script></body></html>
+    </script></body></html>
