@@ -1,6 +1,43 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="description" content="我将头置簪花
 一路走来
-一路盛开"><meta name="theme-color" content="#0b0a0d"><meta name="application-name" content="旭日堂"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="旭日堂"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="/XURITANG_ocblog/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/XURITANG_ocblog/icons/favicon-32.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/XURITANG_ocblog/icons/apple-touch-icon.png?v=2"><title>我应优雅地迎接终焉 · 俞城多云转晴</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.CB0gCl7i.css"></head><body class="world-5" data-base="/XURITANG_ocblog/"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">诗歌集</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><div class="two-col"><aside class="sidebar"><!-- 顶部是世界名，点它回到专栏首页 --><a class="sidebar-world" href="/XURITANG_ocblog/projects/world-5/">俞城多云转晴</a><!-- 栏目列表 --><nav aria-label="世界观栏目"><div class="sidebar-group"><a href="/XURITANG_ocblog/projects/world-5/shi-jian-xian/">时间线</a><a href="/XURITANG_ocblog/projects/world-5/ren-wu-dang-an/" class="sep-below">人物档案</a></div><div class="sidebar-group"><a href="/XURITANG_ocblog/projects/world-5/an-xi-ji-shi/">安溪纪事</a><a href="/XURITANG_ocblog/projects/world-5/yu-cheng-yi-bei/">俞城以北</a><a href="/XURITANG_ocblog/projects/world-5/san-ji/">散记</a></div></nav></aside><div class="content"><h1>我应优雅地迎接终焉</h1><p class="chapter-summary">Summary：我将头置簪花
+一路盛开"><meta name="theme-color" content="#0b0a0d"><meta name="application-name" content="旭日堂"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="旭日堂"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="/XURITANG_ocblog/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/XURITANG_ocblog/icons/favicon-32.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/XURITANG_ocblog/icons/apple-touch-icon.png?v=2"><title>我应优雅地迎接终焉 · 俞城多云转晴</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.BOKdHwut.css"></head><body class="world-5" data-base="/XURITANG_ocblog/"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">诗歌集</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><div class="two-col"><aside class="sidebar" data-sidebar-world="world-5"><!-- 顶部是世界名，点它回到专栏首页 --><a class="sidebar-world" href="/XURITANG_ocblog/projects/world-5/">俞城多云转晴</a><!-- 栏目列表 --><nav aria-label="世界观栏目"><div class="sidebar-group" data-group-index="0"><button class="sidebar-group-toggle" type="button" aria-expanded="true" aria-controls="sidebar-world-5-group-0"><span>设定与人物</span><span class="sidebar-group-chevron" aria-hidden="true"></span></button><div class="sidebar-group-links" id="sidebar-world-5-group-0"><a href="/XURITANG_ocblog/projects/world-5/shi-jian-xian/">时间线</a><a href="/XURITANG_ocblog/projects/world-5/ren-wu-dang-an/" class="sep-below">人物档案</a></div></div><div class="sidebar-group" data-group-index="1"><button class="sidebar-group-toggle" type="button" aria-expanded="true" aria-controls="sidebar-world-5-group-1"><span>故事</span><span class="sidebar-group-chevron" aria-hidden="true"></span></button><div class="sidebar-group-links" id="sidebar-world-5-group-1"><a href="/XURITANG_ocblog/projects/world-5/an-xi-ji-shi/">安溪纪事</a><a href="/XURITANG_ocblog/projects/world-5/yu-cheng-yi-bei/">俞城以北</a><a href="/XURITANG_ocblog/projects/world-5/san-ji/">散记</a></div></div></nav></aside><script>
+  (function () {
+    var sidebar = document.querySelector('.sidebar[data-sidebar-world]');
+    if (!sidebar) return;
+    var worldId = sidebar.getAttribute('data-sidebar-world');
+    var storageKey = 'oc-sidebar-collapsed:' + worldId;
+    var collapsed = [];
+    try {
+      var saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(saved)) collapsed = saved;
+    } catch (_) {}
+
+    collapsed = collapsed.filter(function (index) {
+      return typeof index === 'number' && index >= 0 && Math.floor(index) === index;
+    });
+    var groups = Array.prototype.slice.call(sidebar.querySelectorAll('.sidebar-group'));
+    function save() {
+      try { localStorage.setItem(storageKey, JSON.stringify(collapsed)); } catch (_) {}
+    }
+
+    groups.forEach(function (group, index) {
+      var button = group.querySelector('.sidebar-group-toggle');
+      if (!button) return;
+      var isCollapsed = collapsed.indexOf(index) !== -1;
+      group.classList.toggle('is-collapsed', isCollapsed);
+      button.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      button.addEventListener('click', function () {
+        var next = !group.classList.contains('is-collapsed');
+        group.classList.toggle('is-collapsed', next);
+        button.setAttribute('aria-expanded', next ? 'false' : 'true');
+        var position = collapsed.indexOf(index);
+        if (next && position === -1) collapsed.push(index);
+        if (!next && position !== -1) collapsed.splice(position, 1);
+        save();
+      });
+    });
+  })();
+</script><div class="content"><h1>我应优雅地迎接终焉</h1><p class="chapter-summary">Summary：我将头置簪花
 一路走来
 一路盛开</p><div class="chapter-content"><h2 id="01">01</h2>
 <p>医院总是充斥着消毒水的味道，那股酸涩又带着清新的东西贯穿了每一条廊道，每一间病房，将数不尽的，各个角落里拥挤出的呻吟紧紧包裹着，滚进无边夜里。</p>
