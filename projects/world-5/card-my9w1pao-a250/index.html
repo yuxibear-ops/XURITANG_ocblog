@@ -1,0 +1,815 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="description" content="在怀念俞城的雷雨天，还是过去的天晴"><meta name="theme-color" content="#0b0a0d"><meta name="application-name" content="旭日堂"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="旭日堂"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="/XURITANG_ocblog/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/XURITANG_ocblog/icons/favicon-32.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/XURITANG_ocblog/icons/apple-touch-icon.png?v=2"><title>俞城多云转晴 · 侦查案卷</title><link rel="stylesheet" href="/XURITANG_ocblog/_astro/BaseLayout.BOKdHwut.css"></head><body class="world-5" data-base="/XURITANG_ocblog/"><!-- 顶部导航栏：想加/删导航链接就改这里 --><header><nav><a href="/XURITANG_ocblog/">首页</a><a href="/XURITANG_ocblog/birthday">OC速查</a><a href="/XURITANG_ocblog/about">诗歌集</a></nav></header><!-- 内容区：每个页面的具体内容会被「插」进 <slot /> 这个位置 --><main><div class="two-col"><aside class="sidebar" data-sidebar-world="world-5"><!-- 顶部是世界名，点它回到专栏首页 --><a class="sidebar-world" href="/XURITANG_ocblog/projects/world-5/">俞城多云转晴</a><!-- 栏目列表 --><nav aria-label="世界观栏目"><div class="sidebar-group" data-group-index="0"><button class="sidebar-group-toggle" type="button" aria-expanded="true" aria-controls="sidebar-world-5-group-0"><span>设定与人物</span><span class="sidebar-group-chevron" aria-hidden="true"></span></button><div class="sidebar-group-links" id="sidebar-world-5-group-0"><a href="/XURITANG_ocblog/projects/world-5/shi-jian-xian/">时间线</a><a href="/XURITANG_ocblog/projects/world-5/ren-wu-dang-an/">人物档案</a><a href="/XURITANG_ocblog/projects/world-5/card-my9w1pao-a250/">侦查案卷</a></div></div><div class="sidebar-group" data-group-index="1"><button class="sidebar-group-toggle" type="button" aria-expanded="true" aria-controls="sidebar-world-5-group-1"><span>故事</span><span class="sidebar-group-chevron" aria-hidden="true"></span></button><div class="sidebar-group-links" id="sidebar-world-5-group-1"><a href="/XURITANG_ocblog/projects/world-5/an-xi-ji-shi/">安溪纪事</a><a href="/XURITANG_ocblog/projects/world-5/yu-cheng-yi-bei/">俞城以北</a><a href="/XURITANG_ocblog/projects/world-5/san-ji/">散记</a></div></div></nav></aside><script>
+  (function () {
+    var sidebar = document.querySelector('.sidebar[data-sidebar-world]');
+    if (!sidebar) return;
+    var worldId = sidebar.getAttribute('data-sidebar-world');
+    var storageKey = 'oc-sidebar-collapsed:' + worldId;
+    var collapsed = [];
+    try {
+      var saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(saved)) collapsed = saved;
+    } catch (_) {}
+
+    collapsed = collapsed.filter(function (index) {
+      return typeof index === 'number' && index >= 0 && Math.floor(index) === index;
+    });
+    var groups = Array.prototype.slice.call(sidebar.querySelectorAll('.sidebar-group'));
+    function save() {
+      try { localStorage.setItem(storageKey, JSON.stringify(collapsed)); } catch (_) {}
+    }
+
+    groups.forEach(function (group, index) {
+      var button = group.querySelector('.sidebar-group-toggle');
+      if (!button) return;
+      var isCollapsed = collapsed.indexOf(index) !== -1;
+      group.classList.toggle('is-collapsed', isCollapsed);
+      button.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      button.addEventListener('click', function () {
+        var next = !group.classList.contains('is-collapsed');
+        group.classList.toggle('is-collapsed', next);
+        button.setAttribute('aria-expanded', next ? 'false' : 'true');
+        var position = collapsed.indexOf(index);
+        if (next && position === -1) collapsed.push(index);
+        if (!next && position !== -1) collapsed.splice(position, 1);
+        save();
+      });
+    });
+  })();
+</script><div class="content"><h1>侦查案卷</h1><div class="section-body"><p><strong>☼ 建议阅读完安溪纪事后再回看此案卷</strong></p>
+<p>案件名称：杜凯犯罪集团系列案（原“5·23”爆炸案）<br>
+案发地址：安溪市<br>
+立案时间：2009年5月23日<br>
+结案时间：2023年10月20日<br>
+归 档 号：A公(刑)立字〔2009〕第0523号</p>
+<section class="family-profile-card">
+<h2>✉︎ 附件一：安溪市公安局刑事侦查卷宗</h2>
+<p>案件名称：安溪市海塘竹区“5·23”爆炸案</p>
+<p>案件编号：A公(刑)立字〔2009〕第0523号</p>
+<p>主要犯罪嫌疑人：杜凯（化名都龛，在逃）</p>
+<p>涉案嫌疑人：米林硕、马为琦</p>
+<p>立案单位：安溪市公安局刑事侦查支队</p>
+<p>立案时间：2009年5月23日</p>
+</section>
+<p><strong>一、案件基本情况</strong></p>
+<p>2009年5月23日14时55分，安溪市海塘竹区重福院小区3栋发生特大爆炸火灾事故。现场为我局侦查三队、五队针对“安溪假药诈骗团伙”的收网行动现场。爆炸导致301室（嫌疑人租住）及201室（主要窝点）结构严重损毁，并引发大面积火灾。经审查，根据《中华人民共和国刑法》第一百一十四条、第一百一十五条之规定，本案属于以危险方法危害公共安全，且后果特别严重，故立为特大刑事案件侦查。</p>
+<p>（一）现场伤亡情况</p>
+<ol>
+<li>我方人员：侦查员白黎（男，24岁，警号103785）、侦查员张卫（男，25岁，警号103812）、侦查员宁志宇（男，24岁，警号103890）在201室内执行搜查任务时，因爆炸及建筑坍塌当场牺牲。</li>
+<li>涉案人员：
+米林硕（男，31岁）、马为琦（男，29岁），于201室被控制，爆炸中受重伤。马为琦经“安溪慈济医院”抢救无效，于三日后死亡。米林硕脱离生命危险。
+张玉婷（女，44岁，301室住户），于爆炸现场身亡。</li>
+</ol>
+<p>（二）现场勘查关键结论</p>
+<ol>
+<li>爆炸中心与起因：301室厨房。嫌疑人张玉婷于家中厨房自焚，燃气管道接口处有非专业改装痕迹，连接灶具的软管脱落，导致天然气大量泄漏。点火源疑似为明火（后据幸存嫌疑人米林硕含糊供述，张玉婷曾因家中燃气无法点燃，向其借火）。</li>
+<li>爆炸物与火势扩大原因：在201室查获的非法“保健品”粉末中，检出高浓度违规添加的硫磺及硝酸盐成分。301室厨房内发现该粉末，在爆炸发生后形成爆燃并迅速蔓延，是导致火势失控、后果加剧的直接原因。</li>
+<li>关键物证——纸箱：在小区3栋露天停车场一中型货车内发现一大型纸质包装箱。箱体外部有烧灼痕迹，内部未发现明显挣扎褶皱，但检出少量不属于现场死伤者的新鲜血迹及毛发（后经DNA比对，与方晓吻合）。箱体密封处有从外部打开的撕裂痕。</li>
+<li>嫌疑人特征：据米林硕术后片段化供述，指使其二人者为“都老板”（后证实为杜凯）。米、马二人负责仓储与转运药品。</li>
+</ol>
+<p>（三）案件性质升级</p>
+<p>301室现场发现非法化学品及预包装的假药，结合对米林硕的审讯及资金流向追查，证实该案并非简单安全事故或普通诈骗案，而是一个以杜凯（都龛）为首，集非法经营、制售假药、涉嫌绑架拐卖于一体的有组织犯罪集团。爆炸系该集团为销毁证据、对抗侦查而制造的恶性事件。</p>
+<br>
+<p><strong>二、 关键人物情况</strong></p>
+<ol>
+<li>杜凯（都龛）：男，约1989年出生（具体不详），非安溪本地口音，能说标准普通话。案发后失踪，被列为公安部B级通缉犯。系本案组织、策划、指挥者，涉嫌指使他人破坏燃气设施、非法储存危险物质、故意杀人（间接）等多重罪名。</li>
+<li>方晓：男，16岁，张玉婷次子。爆炸发生时，其被米、马二人捆绑后置于纸箱内，藏于201室，后转移至小区3栋露天停车场一中型货车内，疑似处于昏迷或意识不清状态（箱内无挣扎痕），后被侦查员罗维云于现场搜救时发现并救出。其母张玉婷身亡后，由罗维云暂时监护。</li>
+<li>关联人员——江卿：安溪慈济医院肿瘤科医生。其诊疗记录显示，张玉婷于案发前数月曾因胃病于该科室就诊。此信息为后续了解张玉婷家庭状况及行为背景提供了侧面依据。</li>
+</ol>
+<br>
+<p><strong>三、 侦查难点与后续</strong></p>
+<ol>
+<li>主要嫌疑人杜凯具备极强的反侦查能力，案发后切断一切已知社会关系，踪迹全无。</li>
+<li>关键嫌疑人马为琦死亡，米林硕重伤后认知能力受损，供述零散且可能存在避重就轻，导致对杜凯的直接指证和具体犯罪意图的认定存在困难。</li>
+<li>现场化学粉末的源头追溯至省外多个非法小作坊，链条复杂，取证艰难。</li>
+<li>本案与多起未破的拐卖人口案存在关联，但直接证据链断裂。</li>
+</ol>
+<p>备注：本案始终作为市局头号积案侦办。2023年，通过技术手段与新型警务大数据模型，锁定一名长期化名“都龛”、在安溪活动但身份信息可疑的男子。经秘密侦查与DNA比对，确认其为潜逃十四年的杜凯。同年，由民警陆芝行带队实施抓捕，杜凯归案。其对组织犯罪、指使他人破坏燃气设施（虽辩称仅为“制造混乱，无杀人故意”）、非法拘禁方晓等事实供认不讳，但就爆炸致人死亡的主观故意层面仍存在辩解。本案在审判阶段。</p>
+<br>
+<p>整理日期：2023年</p>
+<div class="family-section-divider" role="separator"></div>
+<section class="family-profile-card">
+<h2>✉︎ 附件二：安溪市公安局重大刑事案件结案通报
+</h2>
+<p>安公刑结字〔2023〕第1020号</p>
+<p>案件名称：杜凯（化名都龛）等人以危险方法危害公共安全、非法经营、拐卖儿童系列案（原“5·23”爆炸案）</p>
+<p>案件编号：A公(刑)立字〔2009〕第0523号等系列案卷</p>
+<p>通报单位：安溪市公安局刑事侦查支队</p>
+<p>通报时间：2023年10月21日</p>
+</section>
+<p><strong>一、 案件审结情况</strong></p>
+<p>经最高人民法院核准，被告人杜凯（曾化名“都龛”）因犯以危险方法危害公共安全罪、组织、领导黑社会性质组织罪、非法经营罪、拐卖儿童罪，数罪并罚，被判处死刑，剥夺政治权利终身，并处没收个人全部财产。死刑裁定已于2023年10月20日执行。</p>
+<p><strong>二、 案件事实摘要（经审理查明）</strong></p>
+<p>2008年至2009年间，被告人杜凯纠集米林硕、马为琦（已死亡）等人，在安溪市形成较为固定的犯罪组织，以非法牟利为目的，长期从事制售假药、拐卖人口的违法犯罪活动。
+2009年5月，在获悉其犯罪窝点可能被公安机关侦查后，杜凯为销毁罪证、制造混乱，指使米长贵、马国富破坏海塘竹区重福院小区3栋301室的燃气管道，并向管道内施放易燃药物。同时意图将已绑架的被害人方晓（时年16岁）转移。同年5月23日，燃气泄漏后遇不明火源引发剧烈爆炸，导致正在执行搜查任务的公安民警白黎、张卫、宁志宇当场牺牲，群众张玉婷死亡，并造成重大财产损失。被害人方晓被藏匿于现场一纸箱内，后被公安民警救出。
+杜凯于案发后潜逃，长期使用化名“都龛”隐匿。2023年，被我局专案组抓获归案。</p>
+<p><strong>三、 结案状态</strong></p>
+<p>本案所有涉案人员已全部到案，并经司法程序审理终结。相关法律文书已按规定归档。本案正式结案。</p>
+<br>
+安溪市公安局
+2023年10月21日
+</div></div></div></main><!-- 页脚 --><footer><p>© XuBai 旭日堂</p></footer><!-- 安装到手机桌面（Chromium 自动出现，iPhone 显示 Safari 操作提示） --><button id="oc-install-btn" type="button" hidden aria-label="安装旭日堂到手机桌面"><span aria-hidden="true">↓</span><span>安装到桌面</span></button><div id="oc-install-tip" role="dialog" aria-modal="true" aria-labelledby="oc-install-tip-title" hidden><div id="oc-install-tip-card"><button id="oc-install-tip-close" type="button" aria-label="关闭安装提示">✕︎</button><strong id="oc-install-tip-title">把旭日堂装到手机桌面</strong><p>在 Safari 底部点「分享」，再选择「添加到主屏幕」。</p></div></div><!-- 图片灯箱：点图看大图，可缩放、拖动与双指捏合 --><div id="oc-lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden><img id="oc-lightbox-img" src="" alt="" draggable="false"><div id="oc-lightbox-tools" role="group" aria-label="图片缩放"><button id="oc-zoom-out" type="button" aria-label="缩小图片">−</button><button id="oc-zoom-reset" type="button" aria-label="还原图片大小">100%</button><button id="oc-zoom-in" type="button" aria-label="放大图片">＋</button></div><button id="oc-lightbox-close" type="button" aria-label="关闭图片预览">✕︎</button></div><style>
+      #oc-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: rgba(8, 7, 10, .94);
+        cursor: zoom-out;
+        touch-action: none;
+        overscroll-behavior: contain;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #oc-lightbox[hidden] { display: none; }
+      html.oc-lightbox-open astro-dev-toolbar { visibility: hidden !important; pointer-events: none !important; }
+      #oc-lightbox-img {
+        display: block;
+        max-width: 92vw;
+        max-height: calc(100vh - 150px);
+        max-height: calc(100dvh - 150px);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 4px;
+        box-shadow: 0 18px 52px rgba(0, 0, 0, .42);
+        transform-origin: center center;
+        transition: transform .16s ease;
+        will-change: transform;
+        cursor: zoom-in;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+      }
+      #oc-lightbox.is-zoomed #oc-lightbox-img { cursor: grab; }
+      #oc-lightbox.is-interacting #oc-lightbox-img { transition: none; }
+      #oc-lightbox.is-dragging #oc-lightbox-img { cursor: grabbing; }
+      #oc-lightbox-close {
+        position: absolute;
+        top: max(18px, env(safe-area-inset-top));
+        right: max(18px, env(safe-area-inset-right));
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 50%;
+        background: rgba(34, 30, 33, .94);
+        color: #fff;
+        font-size: 19px;
+        line-height: 1;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      #oc-lightbox-tools {
+        position: absolute;
+        left: 50%;
+        bottom: max(20px, env(safe-area-inset-bottom));
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px;
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 999px;
+        background: rgba(31, 28, 31, .94);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        transform: translateX(-50%);
+        touch-action: manipulation;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      #oc-lightbox-tools button {
+        display: grid;
+        place-items: center;
+        min-width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #f8f2eb;
+        font-family: inherit;
+        font-size: 21px;
+        line-height: 1;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: background .18s ease, opacity .18s ease;
+      }
+      #oc-lightbox-tools button:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+      #oc-lightbox-tools button:disabled { opacity: .32; cursor: default; }
+      #oc-zoom-reset {
+        min-width: 66px !important;
+        width: 66px;
+        border-radius: 999px !important;
+        font-size: 12px !important;
+        letter-spacing: .04em;
+        font-variant-numeric: tabular-nums;
+      }
+      #oc-lightbox-close:hover { background: rgba(255, 255, 255, .2); }
+      #oc-lightbox-close:focus-visible,
+      #oc-lightbox-tools button:focus-visible { outline: 2px solid #d8b182; outline-offset: 2px; }
+    </style><style>
+      img.lazy-content:not(.is-loaded) { color: transparent; }
+      #oc-install-btn[hidden],
+      #oc-install-tip[hidden] { display: none; }
+      #oc-install-btn {
+        position: fixed;
+        right: max(20px, env(safe-area-inset-right));
+        bottom: max(20px, env(safe-area-inset-bottom));
+        z-index: 99980;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 42px;
+        padding: 9px 16px 9px 13px;
+        border: 1px solid rgba(255, 239, 214, .28);
+        border-radius: 999px;
+        background: linear-gradient(145deg, #c69a69, #a8734d);
+        color: #1f1510;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .32);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: .04em;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #oc-install-btn span[aria-hidden] {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(31, 21, 16, .12);
+        font-size: 16px;
+        font-weight: 700;
+      }
+      #oc-install-btn:active { transform: translateY(1px); }
+      #oc-install-btn:focus-visible,
+      #oc-install-tip-close:focus-visible { outline: 2px solid #f0cf9d; outline-offset: 3px; }
+      #oc-install-tip {
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(8, 7, 10, .72);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+      #oc-install-tip-card {
+        position: relative;
+        width: min(100%, 360px);
+        padding: 26px 24px 24px;
+        border: 1px solid rgba(226, 192, 143, .26);
+        border-radius: 12px;
+        background: #171418;
+        color: #f4eee6;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .48);
+        text-align: center;
+      }
+      #oc-install-tip-card strong {
+        display: block;
+        margin-bottom: 10px;
+        color: #f0d2a4;
+        font-size: 1.14rem;
+        font-weight: 600;
+        letter-spacing: .05em;
+      }
+      #oc-install-tip-card p {
+        margin: 0;
+        color: #d0c4b8;
+        font-size: .94rem;
+        line-height: 1.85;
+      }
+      #oc-install-tip-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .07);
+        color: #f4eee6;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      @media (display-mode: standalone) {
+        #oc-install-btn { display: none !important; }
+      }
+      @media (max-width: 560px) {
+        #oc-install-btn { right: max(14px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+      }
+      #oc-deploy-btn {
+        position: fixed;
+        right: 82px;
+        bottom: 22px;
+        z-index: 99990;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 42px;
+        padding: 0 16px 0 12px;
+        border: 1px solid rgba(255, 236, 207, 0.24);
+        border-radius: 999px;
+        background: #a97448;
+        color: #fffaf2;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #oc-deploy-btn span[aria-hidden] {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(28, 17, 10, 0.13);
+        font-size: 17px;
+        line-height: 1;
+      }
+      #oc-deploy-btn:hover:not(:disabled) { background: #b98254; }
+      #oc-deploy-btn:disabled { opacity: 0.68; cursor: wait; }
+      #oc-deploy-btn:focus-visible { outline: 2px solid #f0cf9d; outline-offset: 3px; }
+      #oc-deploy-message[hidden] { display: none; }
+      #oc-deploy-message {
+        position: fixed;
+        right: 82px;
+        bottom: 74px;
+        z-index: 99990;
+        max-width: min(380px, calc(100vw - 32px));
+        padding: 9px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        background: rgba(24, 20, 23, 0.96);
+        color: #f4eee6;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      #oc-deploy-message[data-state="success"] { border-color: rgba(126, 201, 147, 0.6); }
+      #oc-deploy-message[data-state="error"] { border-color: rgba(225, 115, 115, 0.7); }
+      @media (max-width: 560px) {
+        #oc-deploy-btn { right: 78px; bottom: 16px; }
+        #oc-deploy-message { right: 16px; bottom: 68px; }
+      }
+    </style><script>
+      (function () {
+        var lb = document.getElementById('oc-lightbox');
+        var img = document.getElementById('oc-lightbox-img');
+        var tools = document.getElementById('oc-lightbox-tools');
+        var zoomOut = document.getElementById('oc-zoom-out');
+        var zoomReset = document.getElementById('oc-zoom-reset');
+        var zoomIn = document.getElementById('oc-zoom-in');
+        var closeBtn = document.getElementById('oc-lightbox-close');
+        if (!lb) return;
+
+        var MIN_SCALE = 1;
+        var MAX_SCALE = 5;
+        var scale = 1;
+        var tx = 0;
+        var ty = 0;
+        var baseW = 0;
+        var baseH = 0;
+        var pointers = new Map();
+        var drag = null;
+        var pinch = null;
+        var moved = false;
+        var tapStart = 0;
+        var tapX = 0;
+        var tapY = 0;
+        var lastTap = 0;
+        var lastTapX = 0;
+        var lastTapY = 0;
+        var suppressDblUntil = 0;
+        var opener = null;
+
+        function clamp(value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        }
+
+        function measure() {
+          if (!img.getAttribute('src')) return;
+          baseW = img.clientWidth;
+          baseH = img.clientHeight;
+        }
+
+        function clampPan() {
+          if (scale <= 1) {
+            tx = 0;
+            ty = 0;
+            return;
+          }
+          var maxX = Math.max(0, baseW * (scale - 1) / 2);
+          var maxY = Math.max(0, baseH * (scale - 1) / 2);
+          tx = clamp(tx, -maxX, maxX);
+          ty = clamp(ty, -maxY, maxY);
+        }
+
+        function render() {
+          img.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+          zoomReset.textContent = Math.round(scale * 100) + '%';
+          zoomReset.setAttribute('aria-label', '还原图片大小，当前 ' + Math.round(scale * 100) + '%');
+          zoomOut.disabled = scale <= MIN_SCALE + 0.001;
+          zoomIn.disabled = scale >= MAX_SCALE - 0.001;
+          lb.classList.toggle('is-zoomed', scale > 1.01);
+        }
+
+        function resetView() {
+          scale = 1;
+          tx = 0;
+          ty = 0;
+          clampPan();
+          render();
+        }
+
+        function zoomAt(nextScale, clientX, clientY) {
+          nextScale = clamp(nextScale, MIN_SCALE, MAX_SCALE);
+          if (Math.abs(nextScale - scale) < 0.001) return;
+
+          var rect = lb.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          var px = (typeof clientX === 'number' ? clientX : cx) - cx;
+          var py = (typeof clientY === 'number' ? clientY : cy) - cy;
+          var ratio = nextScale / scale;
+
+          tx = px - (px - tx) * ratio;
+          ty = py - (py - ty) * ratio;
+          scale = nextScale;
+          clampPan();
+          render();
+        }
+
+        function clearPointerState() {
+          pointers.clear();
+          drag = null;
+          pinch = null;
+          lb.classList.remove('is-interacting', 'is-dragging');
+        }
+
+        function close() {
+          if (lb.hidden) return;
+          lb.hidden = true;
+          document.documentElement.classList.remove('oc-lightbox-open');
+          document.documentElement.style.overflow = '';
+          clearPointerState();
+          img.removeAttribute('src');
+          img.style.transform = '';
+          scale = 1;
+          tx = 0;
+          ty = 0;
+          if (opener && typeof opener.focus === 'function') opener.focus();
+          opener = null;
+        }
+
+        function open(source, alt, origin) {
+          opener = origin || null;
+          scale = 1;
+          tx = 0;
+          ty = 0;
+          img.style.transform = '';
+          img.src = source;
+          img.alt = alt || '';
+          lb.hidden = false;
+          document.documentElement.classList.add('oc-lightbox-open');
+          document.documentElement.style.overflow = 'hidden';
+          render();
+          closeBtn.focus();
+        }
+
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'IMG' && !t.closest('a') && !t.closest('#oc-edit-overlay') && t.id !== 'oc-lightbox-img') {
+            var src = t.getAttribute('src');
+            if (src) open(src, t.getAttribute('alt'), t);
+          }
+        });
+
+        img.addEventListener('load', function () {
+          if (lb.hidden) return;
+          measure();
+          resetView();
+        });
+
+        img.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+        zoomOut.addEventListener('click', function (e) {
+          e.stopPropagation();
+          zoomAt(scale / 1.35);
+        });
+
+        zoomIn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          zoomAt(scale * 1.35);
+        });
+
+        zoomReset.addEventListener('click', function (e) {
+          e.stopPropagation();
+          resetView();
+        });
+
+        tools.addEventListener('click', function (e) { e.stopPropagation(); });
+        tools.addEventListener('wheel', function (e) { e.stopPropagation(); });
+        closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+
+        lb.addEventListener('wheel', function (e) {
+          if (lb.hidden) return;
+          e.preventDefault();
+          var delta = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+          zoomAt(scale * Math.exp(-delta * 0.0015), e.clientX, e.clientY);
+        }, { passive: false });
+
+        img.addEventListener('dblclick', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (performance.now() < suppressDblUntil) return;
+          if (scale > 1.05) resetView();
+          else zoomAt(2, e.clientX, e.clientY);
+        });
+
+        img.addEventListener('pointerdown', function (e) {
+          if (lb.hidden || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          e.preventDefault();
+          try { img.setPointerCapture(e.pointerId); } catch (_) {}
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          lb.classList.add('is-interacting');
+
+          if (pointers.size === 1) {
+            moved = false;
+            drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+            pinch = null;
+            if (e.pointerType === 'touch') {
+              tapStart = performance.now();
+              tapX = e.clientX;
+              tapY = e.clientY;
+            }
+          } else if (pointers.size === 2) {
+            var pts = Array.from(pointers.values());
+            var dx = pts[0].x - pts[1].x;
+            var dy = pts[0].y - pts[1].y;
+            pinch = { distance: Math.hypot(dx, dy), scale: scale };
+            drag = null;
+            moved = true;
+          }
+        });
+
+        img.addEventListener('pointermove', function (e) {
+          if (!pointers.has(e.pointerId)) return;
+          e.preventDefault();
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (pointers.size === 2 && pinch) {
+            var pts = Array.from(pointers.values());
+            var dx = pts[0].x - pts[1].x;
+            var dy = pts[0].y - pts[1].y;
+            var distance = Math.hypot(dx, dy);
+            if (pinch.distance > 0) {
+              var midX = (pts[0].x + pts[1].x) / 2;
+              var midY = (pts[0].y + pts[1].y) / 2;
+              zoomAt(pinch.scale * distance / pinch.distance, midX, midY);
+            }
+            moved = true;
+            return;
+          }
+
+          if (pointers.size === 1 && drag && drag.id === e.pointerId) {
+            var moveX = e.clientX - drag.x;
+            var moveY = e.clientY - drag.y;
+            if (e.pointerType === 'touch' && Math.hypot(e.clientX - tapX, e.clientY - tapY) > 8) moved = true;
+            if (Math.abs(moveX) + Math.abs(moveY) > 2) moved = true;
+            if (scale > 1) {
+              tx += moveX;
+              ty += moveY;
+              clampPan();
+              render();
+              lb.classList.add('is-dragging');
+            }
+            drag.x = e.clientX;
+            drag.y = e.clientY;
+          }
+        });
+
+        function endPointer(e) {
+          if (!pointers.has(e.pointerId)) return;
+          var wasTouch = e.pointerType === 'touch';
+          pointers.delete(e.pointerId);
+          lb.classList.remove('is-dragging');
+
+          if (pointers.size === 1) {
+            var remainingId = Array.from(pointers.keys())[0];
+            var remaining = pointers.get(remainingId);
+            drag = { id: remainingId, x: remaining.x, y: remaining.y };
+            pinch = null;
+            moved = true;
+          } else if (pointers.size === 0) {
+            drag = null;
+            pinch = null;
+            setTimeout(function () { lb.classList.remove('is-interacting'); }, 0);
+
+            if (wasTouch && !moved && performance.now() - tapStart < 300) {
+              var now = performance.now();
+              if (now - lastTap < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 32) {
+                suppressDblUntil = now + 500;
+                lastTap = 0;
+                if (scale > 1.05) resetView();
+                else zoomAt(2, e.clientX, e.clientY);
+              } else {
+                lastTap = now;
+                lastTapX = e.clientX;
+                lastTapY = e.clientY;
+              }
+            }
+          }
+        }
+
+        img.addEventListener('pointerup', endPointer);
+        img.addEventListener('pointercancel', endPointer);
+
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        window.addEventListener('resize', function () {
+          if (lb.hidden) return;
+          measure();
+          clampPan();
+          render();
+        });
+      })();
+    </script><script>
+      (function () {
+        var lazyImages = Array.prototype.slice.call(document.querySelectorAll('img.lazy-content[data-src]'));
+        if (!lazyImages.length) return;
+
+        function loadImage(img) {
+          if (!img.getAttribute('data-src')) return;
+          img.src = img.getAttribute('data-src');
+          img.addEventListener('load', function () {
+            img.classList.add('is-loaded');
+            img.removeAttribute('data-src');
+          }, { once: true });
+          img.addEventListener('error', function () {
+            img.classList.add('is-loaded');
+          }, { once: true });
+        }
+
+        if (!('IntersectionObserver' in window)) {
+          lazyImages.forEach(loadImage);
+          return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            loadImage(entry.target);
+          });
+        }, { rootMargin: '600px 0px' });
+
+        lazyImages.forEach(function (img) { observer.observe(img); });
+      })();
+    </script><script>
+      (function () {
+        var btn = document.getElementById('oc-install-btn');
+        var tip = document.getElementById('oc-install-tip');
+        var tipClose = document.getElementById('oc-install-tip-close');
+        if (!btn || !tip) return;
+
+        var standalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true;
+        if (standalone) {
+          btn.hidden = true;
+          return;
+        }
+
+        var isIOS =
+          /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var deferredPrompt = null;
+
+        if (isIOS) btn.hidden = false;
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          btn.hidden = false;
+        });
+
+        window.addEventListener('appinstalled', function () {
+          btn.hidden = true;
+          tip.hidden = true;
+          deferredPrompt = null;
+        });
+
+        btn.addEventListener('click', async function () {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            try {
+              var choice = await deferredPrompt.userChoice;
+              if (choice && choice.outcome === 'accepted') btn.hidden = true;
+            } catch (_) {}
+            deferredPrompt = null;
+            return;
+          }
+          if (isIOS) tip.hidden = false;
+        });
+
+        function closeTip() { tip.hidden = true; }
+        tipClose.addEventListener('click', closeTip);
+        tip.addEventListener('click', function (e) { if (e.target === tip) closeTip(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeTip(); });
+      })();
+    </script><script>
+      (function () {
+        document.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          var sparkle = document.createElement('span');
+          sparkle.className = 'oc-tap-sparkle';
+          sparkle.textContent = '✴︎';
+          sparkle.style.left = e.clientX + 'px';
+          sparkle.style.top = e.clientY + 'px';
+          document.body.appendChild(sparkle);
+          var remove = function () { if (sparkle.parentNode) sparkle.remove(); };
+          sparkle.addEventListener('animationend', remove, { once: true });
+          setTimeout(remove, 900);
+        }, { passive: true });
+      })();
+    </script><script>
+      (function () {
+        var btn = document.getElementById('oc-deploy-btn');
+        var label = document.getElementById('oc-deploy-btn-label');
+        var message = document.getElementById('oc-deploy-message');
+        if (!btn || !label || !message) return;
+
+        function show(text, state) {
+          message.hidden = false;
+          message.textContent = text;
+          message.setAttribute('data-state', state);
+        }
+
+        btn.addEventListener('click', async function () {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          label.textContent = '部署中…';
+          show('正在构建并推送到 GitHub，请不要关闭页面…', 'pending');
+          try {
+            var response = await fetch('/api/deploy', { method: 'POST' });
+            var data = await response.json().catch(function () { return { ok: false, message: '部署接口返回异常' }; });
+            if (response.ok && data.ok) {
+              label.textContent = '部署成功';
+              show('已推送到 GitHub Pages，稍等片刻后刷新线上页面。', 'success');
+              setTimeout(function () {
+                label.textContent = '一键部署';
+                message.hidden = true;
+              }, 7000);
+            } else {
+              label.textContent = '部署失败';
+              show(data.message || '部署失败，请查看终端输出。', 'error');
+            }
+          } catch (error) {
+            label.textContent = '部署失败';
+            show('部署请求失败：' + error.message, 'error');
+          } finally {
+            btn.disabled = false;
+            if (label.textContent === '部署失败') {
+              setTimeout(function () { label.textContent = '一键部署'; }, 7000);
+            }
+          }
+        });
+      })();
+    </script><script>(function(){const base = "/XURITANG_ocblog/";
+
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            var hadController = !!navigator.serviceWorker.controller;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              if (hadController) window.location.reload();
+            });
+            navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' })
+              .then(function (registration) { return registration.update(); })
+              .catch(function () {});
+          });
+        }
+      })();</script></body></html>
