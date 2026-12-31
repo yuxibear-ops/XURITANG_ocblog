@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'xuritang-app-shell-v24';
-const RUNTIME_CACHE = 'xuritang-runtime-v24';
+const SHELL_CACHE = 'xuritang-app-shell-v25';
+const RUNTIME_CACHE = 'xuritang-runtime-v25';
 const scope = self.registration.scope;
 
 function scoped(path) {
@@ -85,31 +85,46 @@ self.addEventListener('fetch', (event) => {
         const cached =
           (await runtimeCache.match(request, { ignoreSearch: true })) ||
           (await shellCache.match(request, { ignoreSearch: true }));
-        const network = fetch(request)
-          .then(async (response) => {
-            if (response && response.ok) {
-              await runtimeCache.put(request, response.clone());
-              if (new URL(request.url).pathname === new URL(scope).pathname) {
-                await shellCache.put(scoped('./'), response.clone());
-              }
+        try {
+          // 联网时优先用刚部署的页面；只有断网或部署暂时不可用时才回退缓存
+          const response = await fetch(request, { cache: 'no-store' });
+          if (response && response.ok) {
+            await runtimeCache.put(request, response.clone());
+            if (new URL(request.url).pathname === new URL(scope).pathname) {
+              await shellCache.put(scoped('./'), response.clone());
             }
             return response;
-          })
-          .catch(() => null);
-
-        if (cached) {
-          event.waitUntil(network);
-          return cached;
+          }
+          if (cached) return cached;
+          return response || Response.error();
+        } catch (_) {
+          return (
+            cached ||
+            (await caches.match(request)) ||
+            (await caches.match(scoped('./'))) ||
+            Response.error()
+          );
         }
+      })()
+    );
+    return;
+  }
 
-        const response = await network;
-        if (response) return response;
-
-        return (
-          (await caches.match(request)) ||
-          (await caches.match(scoped('./'))) ||
-          Response.error()
-        );
+  // 样式和脚本也优先联网，避免新 HTML 配上旧缓存样式而出现白屏
+  if (request.destination === 'style' || request.destination === 'script') {
+    event.respondWith(
+      (async () => {
+        try {
+          const response = await fetch(request, { cache: 'no-cache' });
+          if (response && response.ok) {
+            const cache = await caches.open(RUNTIME_CACHE);
+            await cache.put(request, response.clone());
+            return response;
+          }
+          return (await caches.match(request)) || response || Response.error();
+        } catch (_) {
+          return (await caches.match(request)) || Response.error();
+        }
       })()
     );
     return;
