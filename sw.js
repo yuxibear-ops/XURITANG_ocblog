@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'xuritang-app-shell-v25';
-const RUNTIME_CACHE = 'xuritang-runtime-v25';
+const SHELL_CACHE = 'xuritang-app-shell-v26';
+const RUNTIME_CACHE = 'xuritang-runtime-v26';
 const scope = self.registration.scope;
 
 function scoped(path) {
